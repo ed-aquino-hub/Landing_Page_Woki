@@ -53,7 +53,12 @@ createServer(async (req, res) => {
     });
     res.end(req.method === 'HEAD' ? undefined : data);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
-    res.end('No encontrado');
+    // Rutas inexistentes: la página 404 del sitio, con su código 404.
+    const pagina404 = await readFile(resolve(root, '404.html')).catch(() => null);
+    res.writeHead(404, {
+      'Content-Type': pagina404 ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'DENY',
+    });
+    res.end(req.method === 'HEAD' ? undefined : (pagina404 ?? 'No encontrado'));
   }
 }).listen(port, '0.0.0.0', () => console.log(`Woki escuchando en el puerto ${port}`));

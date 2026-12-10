@@ -235,8 +235,8 @@ footer{margin-top:var(--sky)}
 .pide .arr svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pide:hover{transform:translateY(-1px)}
 .pide:hover .arr{transform:rotate(-45deg)}
-.top.scrolled .pide{height:36px;background:var(--cian);color:#fff}
-.top.scrolled .pide .arr{width:26px;height:26px;background:#fff;color:var(--cian)}
+.top.scrolled .pide{height:36px;background:var(--deep);color:#fff}
+.top.scrolled .pide .arr{width:26px;height:26px;background:#fff;color:var(--deep)}
 @media(max-width:1000px){.bar>.pide{margin-left:auto;height:38px;font-size:.85rem;padding-left:.9rem}.top.scrolled .bar>.pide{height:34px}}
 /* Acciones del header: conducir (secundaria) + descargar (principal) */
 .bar-actions{display:flex;align-items:center;gap:.5rem;flex:none}
