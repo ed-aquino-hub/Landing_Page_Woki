@@ -14,9 +14,9 @@ La página `/libro-de-reclamaciones` ya está lista en el sitio. Falta conectar 
 ## Antes de publicar (pendientes)
 
 1. **Titular (persona natural).** Completa `complaintsProvider` en `src/data/reclamaciones.ts`: nombre, RUC (10…), domicilio. Luego cambia `pending` a `false`.
-   Mientras `pending` sea `true`, la página muestra el aviso "Datos del titular pendientes".
+   Mientras `pending` sea `true`, la hoja solo muestra el nombre comercial: el proveedor, el RUC y el domicilio no aparecen.
 2. **Worker desplegado** y su URL en `PUBLIC_COMPLAINTS_ENDPOINT`: en `.env`, en los argumentos de build de Docker (`compose.yaml`) o en Vercel.
-   Sin esa variable, el botón de envío sale desactivado y la página remite a `soporte@woki.pe` (`npm run check:seo` lo verifica).
+   Sin esa variable, el botón de envío sale desactivado y la página ofrece `soporte@woki.pe` como alternativa (`npm run check:seo` lo verifica).
 3. **Revisión legal.** Valida los campos y textos con el reglamento vigente del Libro de Reclamaciones (Indecopi) o con un abogado, en especial:
    - el plazo y la forma de conservación
    - la obligación de enviar la copia por correo
