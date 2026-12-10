@@ -5,6 +5,7 @@ Sitio estático en Astro 5 para Woki, plataforma de taxi urbano en Cerro de Pasc
 ## Despliegue en VPS con Docker
 
 Guía completa (Turnstile, Resend, `.env`, Nginx con HTTPS y problemas frecuentes): [`docs/despliegue-vps.md`](docs/despliegue-vps.md).
+Lista para publicar (datos del titular, revisión legal y comprobación previa con `npm run check:produccion`): [`docs/publicacion.md`](docs/publicacion.md).
 
 Requisitos: Docker Engine y el complemento Docker Compose (`docker compose`) instalados en un VPS Linux. Ejecuta estos comandos en el directorio del proyecto, después de clonarlo o copiarlo al servidor:
 
