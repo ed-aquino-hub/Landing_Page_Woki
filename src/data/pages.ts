@@ -28,7 +28,7 @@ export const safetyPage = {
   path: routes.safety,
   crumb: breadcrumbLabels.safety,
   title: 'Seguridad en tus viajes | Woki',
-  description: `Consulta la información del taxi, confirma el viaje con un PIN y sigue el recorrido en ${brand.city}.`,
+  description: `Viaja más tranquilo con Woki en ${brand.city}: compara los datos del conductor y del taxi, confirma el viaje con un PIN y sigue el recorrido.`,
   jsonLdName: 'Pasajero en Woki',
   hero: {
     eyebrow: 'Para pasajeros',
