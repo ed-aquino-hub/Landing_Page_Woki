@@ -17,6 +17,7 @@
 .cr-steps li{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .75rem .35rem .4rem;border-radius:999px;background:var(--p-soft)}
 .cr-steps span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--deep);color:#fff;font-size:.75rem}
 
+.cr-captcha{min-height:66px}
 .cr-provider{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1.2rem;margin:0;padding:1rem 1.2rem;border-radius:18px;background:var(--p-soft)}
 .cr-provider dt{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--p-text)}
 .cr-provider dd{margin:.1rem 0 0;font-size:.93rem;font-weight:700;overflow-wrap:anywhere}
@@ -49,7 +50,7 @@
 
 /* Constancia */
 .cr-receipt{display:grid;gap:1rem;justify-items:start;padding:clamp(1.6rem,4vw,2.5rem);border-radius:28px;background:#fff;box-shadow:0 24px 56px #0032371f;outline:none}
-.cr-receipt[hidden]{display:none}
+.cr-form[hidden],.cr-receipt[hidden]{display:none}
 .cr-receipt-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--deep)}
 .cr-receipt-ic svg{width:28px;height:28px}
 .cr-receipt-ic path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -85,7 +86,7 @@
 
 /* Constancia impresa: solo la hoja registrada */
 @media print{
-  .top,.scroll-progress,footer,.cr-aside,.p-hero,.analytics-consent,.cr-receipt .p-btn{display:none!important}
+  .top,.scroll-progress,footer,.cr-aside,.p-hero,.analytics-consent,.cr-captcha,.cr-receipt .p-btn{display:none!important}
   .cr-main{margin:0;padding:0}
   .cr-receipt{box-shadow:none}
 }

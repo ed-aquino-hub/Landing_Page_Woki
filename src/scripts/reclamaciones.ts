@@ -1,6 +1,7 @@
-// Libro de Reclamaciones: validación, envío al Worker (PUBLIC_COMPLAINTS_ENDPOINT),
+// Libro de Reclamaciones: validación, envío a /api/reclamaciones (server/reclamaciones.mjs),
 // constancia y evento complaint_submit. Contrato: docs/libro-reclamaciones.md.
 import { track } from './analytics';
+import { formatoCorreo, formatoDocumento, formatoTelefono, limpiarTelefono } from '../data/reclamaciones-reglas.mjs';
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
@@ -22,9 +23,12 @@ export interface ComplaintPayload {
   aceptaDeclaracion: true;
   fechaRegistroCliente: string;
   website: string;
+  turnstileToken: string;
 }
 
-export interface ComplaintResponse { ok: boolean; numero?: string; fecha?: string; message?: string }
+export interface ComplaintResponse { ok: boolean; numero?: string; fecha?: string; copiaEnviada?: boolean; message?: string; campos?: string[] }
+
+type Turnstile = { reset: () => void };
 
 const form = document.querySelector<HTMLFormElement>('[data-complaint-form]');
 
@@ -40,7 +44,7 @@ if (form) {
   const value = (name: string) => (field(name)?.value ?? '').trim();
   const todayEl = form.querySelector<HTMLTimeElement>('[data-cr-today]');
 
-  // La fecha visible es la del dispositivo; la fecha oficial la asigna el Worker.
+  // La fecha visible es la del dispositivo; la fecha oficial la asigna el servidor.
   if (todayEl) {
     const now = new Date();
     todayEl.dateTime = now.toISOString().slice(0, 10);
@@ -77,11 +81,7 @@ if (form) {
     });
   });
 
-  const documentPattern: Record<string, RegExp> = {
-    DNI: /^\d{8}$/,
-    'Carné de extranjería': /^[A-Za-z0-9]{8,12}$/,
-    Pasaporte: /^[A-Za-z0-9]{6,12}$/,
-  };
+  const documentPattern: Record<string, RegExp> = formatoDocumento;
 
   const validate = () => {
     const errors: [string, string][] = [];
@@ -101,9 +101,8 @@ if (form) {
       errors.push(['numeroDocumento', docType === 'DNI' ? 'El DNI debe tener 8 dígitos.' : 'Revisa el número de documento.']);
     }
 
-    const phone = value('telefono').replace(/[\s-]/g, '');
-    if (!/^\+?\d{6,15}$/.test(phone)) errors.push(['telefono', 'Ingresa un teléfono válido.']);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('correo'))) errors.push(['correo', 'Ingresa un correo electrónico válido.']);
+    if (!formatoTelefono.test(limpiarTelefono(value('telefono')))) errors.push(['telefono', 'Ingresa un teléfono válido.']);
+    if (!formatoCorreo.test(value('correo'))) errors.push(['correo', 'Ingresa un correo electrónico válido.']);
 
     const amount = value('monto');
     if (amount && (Number.isNaN(Number(amount)) || Number(amount) < 0)) errors.push(['monto', 'Ingresa un monto válido.']);
@@ -147,15 +146,20 @@ if (form) {
     aceptaDeclaracion: true,
     fechaRegistroCliente: new Date().toISOString(),
     website: (form.querySelector<HTMLInputElement>('input[name="website"]')?.value ?? '').trim(),
+    turnstileToken: (form.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]')?.value ?? '').trim(),
   });
 
   const showReceipt = (payload: ComplaintPayload, response: ComplaintResponse) => {
     if (!receipt) return;
     const set = (selector: string, text: string) => { const el = receipt.querySelector(selector); if (el) el.textContent = text; };
     set('[data-cr-number]', response.numero ?? '—');
-    set('[data-cr-date]', response.fecha ? new Date(response.fecha).toLocaleString('es-PE') : new Date().toLocaleString('es-PE'));
+    // Fecha oficial del servidor, mostrada en hora de Perú como en la copia por correo.
+    const peru = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', dateStyle: 'long', timeStyle: 'short' });
+    set('[data-cr-date]', peru.format(response.fecha ? new Date(response.fecha) : new Date()));
     set('[data-cr-kind]', payload.tipo === 'queja' ? 'Queja' : 'Reclamo');
     set('[data-cr-email]', payload.consumidor.correo);
+    const copy = receipt.querySelector<HTMLElement>('[data-cr-copy]');
+    if (copy && response.copiaEnviada === false && copy.dataset.noCopy) copy.textContent = copy.dataset.noCopy;
     form.hidden = true;
     receipt.hidden = false;
     receipt.focus();
@@ -170,6 +174,10 @@ if (form) {
     if (!validate()) return;
     const payload = buildPayload();
     if (payload.website) return; // honeypot
+    if (!payload.turnstileToken) {
+      if (status) status.textContent = form.dataset.captchaMessage ?? '';
+      return;
+    }
 
     submit.disabled = true;
     const label = submit.textContent;
@@ -182,10 +190,15 @@ if (form) {
         body: JSON.stringify(payload),
       });
       const data = (await response.json().catch(() => ({}))) as ComplaintResponse;
-      if (!response.ok || !data.ok || !data.numero) throw new Error(data.message ?? 'No se pudo registrar la hoja.');
+      if (!response.ok || !data.ok || !data.numero) {
+        // Si el servidor marca campos inválidos que el navegador dejó pasar, se señalan.
+        data.campos?.forEach((name) => setError(name, 'Revisa este dato.'));
+        throw new Error(data.message ?? 'No se pudo registrar la hoja.');
+      }
       track('complaint_submit', { cta_label: payload.tipo, cta_location: 'libro_reclamaciones' });
       showReceipt(payload, data);
     } catch {
+      (window as Window & { turnstile?: Turnstile }).turnstile?.reset();
       if (status) status.textContent = form.dataset.errorMessage ?? '';
       submit.disabled = false;
       submit.textContent = label;

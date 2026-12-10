@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadEnv } from 'vite';
 import { getSiteConfig } from '../src/data/site-config.mjs';
+import { titularCompleto } from '../src/data/titular.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -161,9 +162,12 @@ if (!env.PUBLIC_TURNSTILE_SITE_KEY?.trim()) {
   assert(Boolean(contact && /id="contact-form-unavailable"/.test(contact.html) && /<button[^>]*type="submit"[^>]*disabled/.test(contact.html)), 'Sin PUBLIC_TURNSTILE_SITE_KEY, el formulario de contacto debe explicar que no está disponible y desactivar el envío.');
 }
 
-if (!env.PUBLIC_COMPLAINTS_ENDPOINT?.trim()) {
-  const complaints = pageByPath.get('/libro-de-reclamaciones');
-  assert(Boolean(complaints && /id="complaints-form-unavailable"/.test(complaints.html) && /<button[^>]*type="submit"[^>]*disabled/.test(complaints.html)), 'Sin PUBLIC_COMPLAINTS_ENDPOINT, el Libro de Reclamaciones debe explicar que no recibe hojas en línea y desactivar el envío.');
+// El Libro de Reclamaciones envía a /api/reclamaciones solo con Turnstile y el titular completo.
+const complaints = pageByPath.get('/libro-de-reclamaciones');
+if (!env.PUBLIC_TURNSTILE_SITE_KEY?.trim() || !titularCompleto) {
+  assert(Boolean(complaints && /id="complaints-form-unavailable"/.test(complaints.html) && /<button[^>]*type="submit"[^>]*disabled/.test(complaints.html)), 'Sin Turnstile o sin titular completo, el Libro de Reclamaciones debe ofrecer el correo y desactivar el envío.');
+} else {
+  assert(Boolean(complaints && /data-endpoint="\/api\/reclamaciones"/.test(complaints.html) && /class="cf-turnstile"/.test(complaints.html)), 'Con Turnstile y titular completo, el Libro de Reclamaciones debe enviar a /api/reclamaciones con CAPTCHA.');
 }
 for (const page of pages) assert(!/href=["']mailto:[^"']+@(example\.(?:com|org)|localhost)(?:["'])/i.test(page.html), `${page.relative}: contiene un enlace de correo de ejemplo.`);
 for (const page of pages) assert(!/href=["']https:\/\/wa\.me\//i.test(page.html), `${page.relative}: contiene un enlace de WhatsApp temporal.`);

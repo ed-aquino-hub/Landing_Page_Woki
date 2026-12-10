@@ -71,9 +71,8 @@ Define las variables en `.env`, tanto en local como en el VPS. `.env.example` mu
 | `PUBLIC_GOOGLE_PLAY_URL` | URL real de la ficha de Woki en Play Store. Vacía, la app se muestra como próximamente y no se añade MobileApplication. |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Clave pública de Cloudflare Turnstile que muestra el CAPTCHA. |
 | `TURNSTILE_SECRET_KEY` | Clave privada para validar el token de Turnstile en el servidor. |
-| `RESEND_API_KEY` | Clave privada de Resend para enviar el correo de soporte. |
+| `RESEND_API_KEY` | Clave privada de Resend para enviar los correos de Contacto y del Libro de Reclamaciones. |
 | `RESEND_FROM_EMAIL` | Dirección remitente verificada en Resend, por ejemplo `Woki <contacto@tu-dominio-verificado.pe>`. |
-| `PUBLIC_COMPLAINTS_ENDPOINT` | URL del Cloudflare Worker que recibe las hojas del Libro de Reclamaciones; consulta `docs/libro-reclamaciones.md`. |
 | `PUBLIC_GOOGLE_SITE_VERIFICATION` | Token de verificación de Google Search Console. |
 
 El modo no indexable se activa con `PUBLIC_NOINDEX=true`: añade `noindex, nofollow`, `robots.txt` contiene `Disallow: /` y no se publica el sitemap.

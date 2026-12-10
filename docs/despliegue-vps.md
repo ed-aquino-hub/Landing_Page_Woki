@@ -141,6 +141,12 @@ curl -I https://woki.pe/contacto
 docker compose logs --tail=100 -f web
 ```
 
+## Datos que guarda el servidor
+
+Las hojas del Libro de Reclamaciones se guardan en el volumen de Docker `woki-datos`
+(`/app/data` dentro del contenedor). Sobrevive a reinicios y reconstrucciones, pero no a
+`docker compose down -v`. Las copias de seguridad están explicadas en `docs/libro-reclamaciones.md`.
+
 ## 6. Prueba de punta a punta
 
 1. Abre `https://woki.pe/contacto`: debe verse el CAPTCHA y el botón activo. Envía un mensaje y

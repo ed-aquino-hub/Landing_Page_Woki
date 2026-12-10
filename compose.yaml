@@ -9,7 +9,6 @@ services:
         PUBLIC_GOOGLE_SITE_VERIFICATION: ${PUBLIC_GOOGLE_SITE_VERIFICATION:-}
         PUBLIC_GOOGLE_PLAY_URL: ${PUBLIC_GOOGLE_PLAY_URL:-}
         PUBLIC_TURNSTILE_SITE_KEY: ${PUBLIC_TURNSTILE_SITE_KEY:-}
-        PUBLIC_COMPLAINTS_ENDPOINT: ${PUBLIC_COMPLAINTS_ENDPOINT:-}
     environment:
       PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://woki.pe}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
@@ -22,6 +21,10 @@ services:
     read_only: true
     tmpfs:
       - /tmp:size=64m,mode=1777
+    volumes:
+      # Hojas del Libro de Reclamaciones y su contador. Sobrevive a reinicios y
+      # reconstrucciones; haz copias de seguridad (docs/libro-reclamaciones.md).
+      - woki-datos:/app/data
     cap_drop:
       - ALL
     security_opt:
@@ -31,3 +34,6 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+volumes:
+  woki-datos:
