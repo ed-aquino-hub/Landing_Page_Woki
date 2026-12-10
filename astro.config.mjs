@@ -8,6 +8,6 @@ export default defineConfig(({ mode }) => {
   return {
     site: siteConfig.siteUrl,
     trailingSlash: 'never',
-    vite: { envPrefix: ['PUBLIC_', 'VERCEL_'] },
+    vite: { envPrefix: ['PUBLIC_'] },
   };
 });

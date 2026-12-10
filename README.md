@@ -4,6 +4,8 @@ Sitio estático en Astro 5 para Woki, plataforma de taxi urbano en Cerro de Pasc
 
 ## Despliegue en VPS con Docker
 
+Guía completa (Turnstile, Resend, `.env`, Nginx con HTTPS y problemas frecuentes): [`docs/despliegue-vps.md`](docs/despliegue-vps.md).
+
 Requisitos: Docker Engine y el complemento Docker Compose (`docker compose`) instalados en un VPS Linux. Ejecuta estos comandos en el directorio del proyecto, después de clonarlo o copiarlo al servidor:
 
 ```sh
@@ -41,7 +43,7 @@ location / {
     proxy_pass http://127.0.0.1:8080;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-For $remote_addr;
     proxy_set_header X-Forwarded-Proto $scheme;
 }
 ```
@@ -60,7 +62,7 @@ Si el proxy corre en otro contenedor, conéctalo a la misma red Docker y usa `ht
 
 ### Variables de entorno
 
-Define las variables en `.env` durante desarrollo o en la configuración de la plataforma de despliegue. `.env.example` muestra las variables disponibles; el dominio por defecto está centralizado en el código.
+Define las variables en `.env`, tanto en local como en el VPS. `.env.example` muestra las variables disponibles; el dominio por defecto está centralizado en el código.
 
 | Variable | Uso |
 | --- | --- |
@@ -73,13 +75,8 @@ Define las variables en `.env` durante desarrollo o en la configuración de la p
 | `RESEND_FROM_EMAIL` | Dirección remitente verificada en Resend, por ejemplo `Woki <contacto@tu-dominio-verificado.pe>`. |
 | `PUBLIC_COMPLAINTS_ENDPOINT` | URL del Cloudflare Worker que recibe las hojas del Libro de Reclamaciones; consulta `docs/libro-reclamaciones.md`. |
 | `PUBLIC_GOOGLE_SITE_VERIFICATION` | Token de verificación de Google Search Console. |
-| `VERCEL_ENV` | Variable de Vercel; los despliegues `preview` se marcan automáticamente como no indexables. |
-| `VERCEL_URL` | Host del despliegue actual; se usa como canonical temporal en pruebas. |
-| `VERCEL_PROJECT_PRODUCTION_URL` | Dominio de producción del proyecto; si acaba en `.vercel.app`, se activa el modo de prueba. |
 
-El modo no indexable se activa si `PUBLIC_NOINDEX=true`, si `VERCEL_ENV=preview` o si el dominio de producción de Vercel todavía es un `*.vercel.app`. Cuando está activo, canonical y Open Graph apuntan al host de despliegue (`VERCEL_URL`); `robots.txt` contiene `Disallow: /` y no se publica el sitemap.
-
-Para que la detección automática funcione, habilita **Enable access to System Environment Variables** en la configuración del proyecto Vercel. Vercel documenta que `VERCEL_PROJECT_PRODUCTION_URL` toma el dominio de producción personalizado más corto o usa `*.vercel.app` si el proyecto aún no tiene uno; la variable también está disponible en previews. Consulta la [documentación de variables de entorno de sistema de Vercel](https://vercel.com/docs/environment-variables/system-environment-variables).
+El modo no indexable se activa con `PUBLIC_NOINDEX=true`: añade `noindex, nofollow`, `robots.txt` contiene `Disallow: /` y no se publica el sitemap.
 
 ### Dominio oficial e indexación
 
@@ -87,7 +84,7 @@ La versión canónica del sitio es `https://woki.pe` (sin `www`). Configura el p
 
 En producción, define `PUBLIC_SITE_URL=https://woki.pe` y deja `PUBLIC_NOINDEX` vacío o elimínala. Después de desplegar, ejecuta `npm run check:seo` con las mismas variables y confirma que canonical, `og:url`, sitemap y robots usan `woki.pe`, que el sitemap lista 12 rutas y que no hay meta `noindex`. En Google Search Console, envía `https://woki.pe/sitemap.xml` y solicita la indexación de las páginas públicas.
 
-En los previews, Vercel detecta el estado de prueba automáticamente. Para una compilación local indexable se usa el dominio por defecto del proyecto; para comprobar el modo de pruebas, define `PUBLIC_NOINDEX=true` y un host de despliegue `VERCEL_URL`.
+Para comprobar el modo de pruebas en local, compila con `PUBLIC_NOINDEX=true`.
 
 ## Imágenes y reemplazos
 
