@@ -29,10 +29,10 @@ const consumerFields: Field[] = [
   </header>
 
   <dl class="cr-provider" aria-label="Datos del proveedor">
-    <div><dt>Proveedor</dt><dd>{complaintsProvider.name} <small>({complaintsProvider.holderType})</small></dd></div>
-    <div><dt>RUC</dt><dd>{complaintsProvider.ruc}</dd></div>
+    {!complaintsProvider.pending && <div><dt>Proveedor</dt><dd>{complaintsProvider.name} <small>({complaintsProvider.holderType})</small></dd></div>}
+    {!complaintsProvider.pending && <div><dt>RUC</dt><dd>{complaintsProvider.ruc}</dd></div>}
     <div><dt>Nombre comercial</dt><dd>{complaintsProvider.commercialName}</dd></div>
-    <div><dt>Domicilio</dt><dd>{complaintsProvider.address}</dd></div>
+    {!complaintsProvider.pending && <div><dt>Domicilio</dt><dd>{complaintsProvider.address}</dd></div>}
   </dl>
 
   <fieldset class="cr-part">

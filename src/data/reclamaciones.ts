@@ -6,14 +6,15 @@ import { brand, breadcrumbLabels, routes } from './site';
  * El formulario envía la hoja a `PUBLIC_COMPLAINTS_ENDPOINT` (un Cloudflare Worker).
  * El Worker asigna el número correlativo, guarda el registro y envía los correos.
  * El contrato del envío está en `docs/libro-reclamaciones.md`.
- * Sin endpoint, la página explica que el libro virtual aún no recibe hojas y
- * ofrece el correo de soporte.
+ * Sin endpoint, el botón de envío sale desactivado y la página ofrece el correo
+ * de soporte como alternativa.
  */
 
 /**
  * Titular del servicio (persona natural). Debe completarse antes de publicar el libro:
  * la hoja de reclamación tiene que identificar al proveedor.
- * `pending: true` muestra el aviso "por definir" en la página.
+ * Con `pending: true` la hoja solo muestra el nombre comercial (no se publican
+ * datos por definir).
  */
 export const complaintsProvider = {
   pending: true,
@@ -70,7 +71,7 @@ export const complaintsPage = {
   form: {
     submit: 'Enviar hoja de reclamación',
     sending: 'Enviando tu hoja…',
-    unavailable: `El libro virtual aún no está habilitado para recibir hojas en línea. Mientras tanto, escribe tu reclamo o queja a ${brand.email} indicando tus datos y lo que solicitas.`,
+    unavailable: 'También puedes enviar tu reclamo o queja por correo, indicando tus datos y lo que solicitas.',
     error: `No pudimos registrar tu hoja ahora. Inténtalo de nuevo en unos minutos o escribe a ${brand.email}.`,
     declaration: 'Declaro que los datos consignados son verdaderos y autorizo su uso para atender este reclamo o queja, conforme a la',
   },
