@@ -40,13 +40,6 @@
 .p-plate{display:inline-block;font-size:.8rem;font-weight:800;border:2px solid var(--p-ink);border-radius:7px;padding:.05rem .45rem;letter-spacing:.02em;color:var(--p-ink);background:#fff}
 
 /* ---------- Ruta de navegación ---------- */
-.p-crumbs ol{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1.75rem;padding:0;list-style:none;font-size:.9rem;font-weight:600}
-.p-crumbs li+li::before{content:"/";margin-right:.35rem;opacity:.7}
-.p-crumbs a{text-underline-offset:3px}
-.p-crumbs.is-dark{color:#b9e2e4}
-.p-crumbs.is-dark a{color:#fff}
-.p-crumbs.is-light{color:var(--p-text)}
-.p-crumbs.is-light a{color:var(--deep)}
 
 /* ---------- Hero ---------- */
 .p-hero{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding:clamp(6.75rem,11vw,8rem) 0 clamp(3.5rem,7vw,4.75rem)}

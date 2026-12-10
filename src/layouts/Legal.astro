@@ -1,11 +1,10 @@
 ---
-// Plantilla común de los documentos legales (Legal.html): hero con ruta de
-// navegación, selector de documentos, índice generado a partir de los <h2>
+// Plantilla común de los documentos legales (Legal.html): hero, selector
+// de documentos, índice generado a partir de los <h2>
 // del documento y cuerpo con numeración destacada.
 import Layout from './Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { legalPage } from '../data/pages';
 import { assets, brand, legalNavigation } from '../data/site';
 import '../styles/pages.css';
@@ -39,7 +38,6 @@ const body = rawBody.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_match, attrs: str
   <main id="main-content" class="page lg-page">
     <section class="lg-hero" aria-labelledby="lg-title">
       <div class="wrap">
-        <Breadcrumbs current={title} />
         <p class="p-kicker">{legalPage.eyebrow}</p>
         <h1 id="lg-title">{title}</h1>
         <p class="p-lead">{legalPage.lead}</p>

@@ -1,12 +1,10 @@
 ---
-import Breadcrumbs from '../Breadcrumbs.astro';
 import { companyPurpose } from '../../data/content';
 import { aboutPage } from '../../data/pages';
 const { hero } = aboutPage;
 ---
 <section class="ab-hero" aria-labelledby="ab-hero-title">
   <div class="wrap">
-    <Breadcrumbs current={aboutPage.crumb} />
     <div class="ab-hero-head">
       <div class="p-hero-copy">
         <p class="p-kicker">{hero.eyebrow}</p>

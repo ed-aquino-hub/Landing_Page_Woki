@@ -1,7 +1,6 @@
 /* Documentos legales · prefijo lg-  (plantilla común: src/layouts/Legal.astro) */
 
 .lg-hero{padding:clamp(6.5rem,10vw,7.5rem) 0 clamp(2.25rem,4vw,2.75rem);background:var(--p-soft);border-bottom:1px solid var(--p-line)}
-.lg-hero .p-crumbs ol{margin-bottom:1.1rem}
 .lg-hero h1{margin:0 0 .6rem;font-size:clamp(2rem,4.2vw,2.75rem);line-height:1.1;letter-spacing:-.03em}
 .lg-hero .p-lead{max-width:40rem}
 

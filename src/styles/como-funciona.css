@@ -1,7 +1,6 @@
 /* Cómo funciona · prefijo cf- */
 
 .cf-hero{padding-bottom:clamp(8rem,13vw,9.5rem);text-align:center}
-.cf-hero .p-crumbs ol{justify-content:center}
 .cf-hero-copy{max-width:52rem;margin-inline:auto}
 .cf-hero-copy .p-hero-lead{margin:0 auto;max-width:38rem}
 

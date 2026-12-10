@@ -1,7 +1,6 @@
 ---
-import Breadcrumbs from './Breadcrumbs.astro';
-interface Props { id: string; crumb: string; tone?: 'deep' | 'ink'; class?: string }
-const { id, crumb, tone = 'deep', class: className } = Astro.props;
+interface Props { id: string; tone?: 'deep' | 'ink'; class?: string }
+const { id, tone = 'deep', class: className } = Astro.props;
 ---
 <section class:list={['p-hero', `is-${tone}`, className]} aria-labelledby={id}>
   <svg class="p-hero-lines" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -10,7 +9,6 @@ const { id, crumb, tone = 'deep', class: className } = Astro.props;
     <path d="M-20 330C300 270 420 410 660 360s360-140 800-90" />
   </svg>
   <div class="wrap p-hero-inner">
-    <Breadcrumbs current={crumb} tone="dark" />
     <slot />
   </div>
 </section>
