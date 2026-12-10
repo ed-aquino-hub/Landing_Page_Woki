@@ -1,5 +1,6 @@
 ---
-// Formulario con envío propio y validación Cloudflare Turnstile.
+// Formulario de Contacto. Con la clave de Turnstile envía a /api/contact (server/contacto.mjs);
+// sin ella, abre la aplicación de correo del usuario con el mensaje ya escrito.
 import { contacto } from '../data/content';
 import { contactPage } from '../data/pages';
 import { routes } from '../data/site';
@@ -25,7 +26,7 @@ const location = 'contacto_canales';
       </ul>
     </div>
 
-    <form class="form ct-form" data-contact-form data-endpoint="/api/contact" data-form-ready={turnstileSiteKey ? 'true' : 'false'} data-reveal style="--i:1" novalidate>
+    <form class="form ct-form" data-contact-form data-mode={turnstileSiteKey ? 'api' : 'mailto'} data-endpoint={turnstileSiteKey ? '/api/contact' : undefined} data-mailto={contacto.email} data-sent-message={form.sent} data-mailto-message={form.mailtoOpened} data-captcha-message={form.captcha} data-reveal style="--i:1" novalidate>
       <div>
         <h2 id="ct-form-title">{form.title}</h2>
         <p class="form-intro">{form.intro} <a href={routes.privacy}>Política de Privacidad</a>.</p>
@@ -38,9 +39,9 @@ const location = 'contacto_canales';
       <label class="hp" aria-hidden="true">No completar<input name="website" tabindex="-1" autocomplete="off" /></label>
       {turnstileSiteKey
         ? <div class="ct-captcha"><div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light" data-language="es"></div></div>
-        : <p class="ct-captcha-note" id="contact-form-unavailable" role="status">Estamos activando la validación del formulario. Mientras tanto, escríbenos a <a href={`mailto:${contacto.email}`}>{contacto.email}</a>.</p>}
+        : <p class="ct-mailto-note" id="contact-mailto-note">{form.mailtoNote}</p>}
       <div class="contact-consent"><label class="check"><input type="checkbox" name="consentimiento" data-contact-field="consentimiento" aria-describedby="error-consentimiento" required /><span>{form.consent}</span></label><small class="field-error" id="error-consentimiento" data-field-error="consentimiento" role="alert" hidden></small></div>
-      <button class="p-btn p-btn-solid" type="submit" disabled={!turnstileSiteKey} aria-describedby={turnstileSiteKey ? undefined : 'contact-form-unavailable'}>{form.submitEndpoint}</button>
+      <button class="p-btn p-btn-solid" type="submit" aria-describedby={turnstileSiteKey ? undefined : 'contact-mailto-note'}>{form.submitEndpoint}</button>
       <p class="form-status" data-form-status role="status" aria-live="polite"></p>
     </form>
   </div>

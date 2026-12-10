@@ -251,6 +251,10 @@ export const contactPage = {
     intro: 'Usaremos tus datos solo para responderte. Revisa la',
     consent: `Acepto que ${brand.projectName} trate mis datos para responder esta consulta.`,
     submitEndpoint: 'Enviar consulta',
+    mailtoNote: `Al enviar, se abrirá tu aplicación de correo con tu mensaje listo para ${brand.email}.`,
+    mailtoOpened: `Abrimos tu aplicación de correo con tu mensaje. Si no se abrió, escríbenos a ${brand.email}.`,
+    sent: '¡Gracias! Recibimos tu mensaje.',
+    captcha: 'Completa la validación CAPTCHA antes de enviar.',
   },
 } as const;
 

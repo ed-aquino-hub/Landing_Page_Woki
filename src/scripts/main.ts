@@ -155,8 +155,8 @@ if (stickyCta && stickyAnchor && 'IntersectionObserver' in window) {
   }).observe(stickyAnchor);
 } else stickyCta?.classList.add('is-visible');
 
-// El formulario solo envía cuando Turnstile está configurado; la ruta propia
-// verifica el CAPTCHA y entrega la consulta a soporte.
+// Formulario de Contacto. Modo "api": envía a /api/contact con Turnstile.
+// Modo "mailto" (aún sin claves): abre el correo del usuario con el mensaje escrito.
 const contactForm = document.querySelector<HTMLFormElement>('[data-contact-form]');
 if (contactForm) {
   const status = contactForm.querySelector<HTMLElement>('[data-form-status]');
@@ -223,37 +223,52 @@ if (contactForm) {
     if (!validateForm()) return;
     const data = new FormData(contactForm);
     if (data.get('website')) return;
-    const captchaToken = String(data.get('cf-turnstile-response') ?? '').trim();
-    if (!captchaToken) {
-      if (status) status.textContent = 'Completa la validación CAPTCHA antes de enviar.';
+    const name = String(data.get('nombre') ?? '').trim();
+    const email = String(data.get('contacto') ?? '').trim();
+    const message = String(data.get('mensaje') ?? '').trim();
+    const { mode, endpoint, mailto, sentMessage, mailtoMessage, captchaMessage } = contactForm.dataset;
+
+    if (mode !== 'api' || !endpoint) {
+      const subject = `Consulta desde la web — ${name}`;
+      const body = `Nombre: ${name}\nCorreo: ${email}\n\n${message}`;
+      track('contact_submit', { cta_label: 'contact_mailto', cta_location: 'contacto_formulario' });
+      window.location.href = `mailto:${mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (status) status.textContent = mailtoMessage ?? '';
       return;
     }
-    track('contact_submit', { cta_label: 'contact_form', cta_location: 'contacto_formulario' });
-    const endpoint = contactForm.dataset.endpoint;
-    if (endpoint) {
-      if (status) status.textContent = 'Enviando tu mensaje…';
-      try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: String(data.get('nombre') ?? '').trim(),
-            email: String(data.get('contacto') ?? '').trim(),
-            message: String(data.get('mensaje') ?? '').trim(),
-            consent: Boolean(data.get('consentimiento')),
-            website: String(data.get('website') ?? ''),
-            turnstileToken: captchaToken,
-          }),
-        });
-        const result = await response.json().catch(() => ({})) as { error?: string };
-        if (!response.ok) throw new Error(result.error ?? 'No se pudo enviar el mensaje.');
-        contactForm.reset();
-        if (status) status.textContent = '¡Gracias! Recibimos tu mensaje.';
-        (window as Window & { turnstile?: { reset: () => void } }).turnstile?.reset();
-      } catch (error) {
-        if (status) status.textContent = error instanceof Error ? error.message : 'No pudimos enviarlo ahora. Intenta de nuevo.';
-      }
+
+    const captchaToken = String(data.get('cf-turnstile-response') ?? '').trim();
+    if (!captchaToken) {
+      if (status) status.textContent = captchaMessage ?? '';
       return;
+    }
+    const submit = contactForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (submit) submit.disabled = true;
+    if (status) status.textContent = 'Enviando tu mensaje…';
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          consent: Boolean(data.get('consentimiento')),
+          website: String(data.get('website') ?? ''),
+          turnstileToken: captchaToken,
+        }),
+      });
+      const result = await response.json().catch(() => ({})) as { error?: string };
+      if (!response.ok) throw new Error(result.error ?? 'No se pudo enviar el mensaje.');
+      // El evento se registra solo cuando el mensaje llegó al servidor.
+      track('contact_submit', { cta_label: 'contact_form', cta_location: 'contacto_formulario' });
+      contactForm.reset();
+      if (status) status.textContent = sentMessage ?? '';
+    } catch (error) {
+      if (status) status.textContent = error instanceof Error ? error.message : 'No pudimos enviarlo ahora. Intenta de nuevo.';
+    } finally {
+      (window as Window & { turnstile?: { reset: () => void } }).turnstile?.reset();
+      if (submit) submit.disabled = false;
     }
   });
 }

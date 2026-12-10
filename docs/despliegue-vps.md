@@ -164,4 +164,5 @@ Las hojas del Libro de Reclamaciones se guardan en el volumen de Docker `woki-da
 | «No se pudo validar el CAPTCHA» | La secret key no es del mismo widget, o falta el hostname en Turnstile. |
 | «No pudimos enviar el mensaje ahora» | En Resend el dominio no está verificado, el remitente no es de woki.pe o la API key no es válida. |
 | «Espera unos minutos antes de volver a enviar» | Se alcanzó el límite de envíos por IP (normal ante spam). |
+| Contacto abre la aplicación de correo en vez de enviar | La imagen se construyó sin `PUBLIC_TURNSTILE_SITE_KEY` (es el modo de respaldo). Reconstruye con `--build`. |
 | No aparece el CAPTCHA | La imagen se construyó sin `PUBLIC_TURNSTILE_SITE_KEY`: reconstruye con `--build`. |

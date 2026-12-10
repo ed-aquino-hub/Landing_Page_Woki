@@ -156,10 +156,10 @@ if (home) {
   if (!expectedPlayUrl) assert(/aria-disabled="true"[^>]*aria-label="Próximamente en Google Play"/.test(home.html), 'El botón de Google Play debe mostrarse como Próximamente y desactivado si no hay URL.');
 }
 
-// El formulario envía a /api/contact y solo se activa con la clave pública de Turnstile.
+// Con la clave pública de Turnstile, Contacto envía a /api/contact; sin ella, abre el correo del usuario.
 if (!env.PUBLIC_TURNSTILE_SITE_KEY?.trim()) {
   const contact = pageByPath.get('/contacto');
-  assert(Boolean(contact && /id="contact-form-unavailable"/.test(contact.html) && /<button[^>]*type="submit"[^>]*disabled/.test(contact.html)), 'Sin PUBLIC_TURNSTILE_SITE_KEY, el formulario de contacto debe explicar que no está disponible y desactivar el envío.');
+  assert(Boolean(contact && /data-mode="mailto"/.test(contact.html) && /id="contact-mailto-note"/.test(contact.html) && !/<button[^>]*type="submit"[^>]*disabled/.test(contact.html)), 'Sin PUBLIC_TURNSTILE_SITE_KEY, el formulario de contacto debe abrir el correo del usuario (modo mailto) y explicarlo.');
 }
 
 // El Libro de Reclamaciones envía a /api/reclamaciones solo con Turnstile y el titular completo.
