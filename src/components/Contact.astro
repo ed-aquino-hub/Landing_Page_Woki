@@ -38,9 +38,9 @@ const location = 'contacto_canales';
       <label class="hp" aria-hidden="true">No completar<input name="website" tabindex="-1" autocomplete="off" /></label>
       {turnstileSiteKey
         ? <div class="ct-captcha"><div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light" data-language="es"></div></div>
-        : <p class="ct-captcha-note" role="status">Estamos activando la validación del formulario. Mientras tanto, escríbenos a <a href={`mailto:${contacto.email}`}>{contacto.email}</a>.</p>}
+        : <p class="ct-captcha-note" id="contact-form-unavailable" role="status">Estamos activando la validación del formulario. Mientras tanto, escríbenos a <a href={`mailto:${contacto.email}`}>{contacto.email}</a>.</p>}
       <div class="contact-consent"><label class="check"><input type="checkbox" name="consentimiento" data-contact-field="consentimiento" aria-describedby="error-consentimiento" required /><span>{form.consent}</span></label><small class="field-error" id="error-consentimiento" data-field-error="consentimiento" role="alert" hidden></small></div>
-      <button class="p-btn p-btn-solid" type="submit" disabled={!turnstileSiteKey}>{form.submitEndpoint}</button>
+      <button class="p-btn p-btn-solid" type="submit" disabled={!turnstileSiteKey} aria-describedby={turnstileSiteKey ? undefined : 'contact-form-unavailable'}>{form.submitEndpoint}</button>
       <p class="form-status" data-form-status role="status" aria-live="polite"></p>
     </form>
   </div>

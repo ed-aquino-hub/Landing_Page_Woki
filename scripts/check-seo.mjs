@@ -155,11 +155,10 @@ if (home) {
   if (!expectedPlayUrl) assert(/aria-disabled="true"[^>]*aria-label="Próximamente en Google Play"/.test(home.html), 'El botón de Google Play debe mostrarse como Próximamente y desactivado si no hay URL.');
 }
 
-if (env.PUBLIC_CONTACT_FORM_ENDPOINT?.trim()) {
-  // El envío se valida por la configuración; el endpoint no se consulta desde este script.
-} else {
+// El formulario envía a /api/contact y solo se activa con la clave pública de Turnstile.
+if (!env.PUBLIC_TURNSTILE_SITE_KEY?.trim()) {
   const contact = pageByPath.get('/contacto');
-  assert(Boolean(contact && /id="contact-form-unavailable"/.test(contact.html) && /<button[^>]*type="submit"[^>]*disabled/.test(contact.html)), 'Sin endpoint, el formulario debe explicar que no está disponible y desactivar el envío.');
+  assert(Boolean(contact && /id="contact-form-unavailable"/.test(contact.html) && /<button[^>]*type="submit"[^>]*disabled/.test(contact.html)), 'Sin PUBLIC_TURNSTILE_SITE_KEY, el formulario de contacto debe explicar que no está disponible y desactivar el envío.');
 }
 
 if (!env.PUBLIC_COMPLAINTS_ENDPOINT?.trim()) {
