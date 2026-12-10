@@ -1,4 +1,5 @@
 import { brand, breadcrumbLabels, routes } from './site';
+import { plazoRespuestaReclamos, titular, titularCompleto } from './titular.mjs';
 
 /**
  * Libro de Reclamaciones virtual.
@@ -11,23 +12,21 @@ import { brand, breadcrumbLabels, routes } from './site';
  */
 
 /**
- * Titular del servicio (persona natural). Debe completarse antes de publicar el libro:
- * la hoja de reclamación tiene que identificar al proveedor.
- * Con `pending: true` la hoja solo muestra el nombre comercial (no se publican
- * datos por definir).
+ * Proveedor que identifica la hoja de reclamación. Sale de `src/data/titular.mjs`.
+ * Mientras el titular esté incompleto (`pending`), la hoja solo muestra el nombre comercial.
  */
 export const complaintsProvider = {
-  pending: true,
-  holderType: 'Persona natural',
-  name: '[Nombre del titular por definir]',
-  ruc: '[RUC por definir]',
-  address: `[Domicilio por definir], ${brand.city}, ${brand.region}, ${brand.country}`,
-  commercialName: brand.projectName,
-  email: brand.email,
+  pending: !titularCompleto,
+  holderType: titular.tipo,
+  name: titular.nombre.trim(),
+  ruc: titular.ruc.trim(),
+  address: titular.domicilio.trim(),
+  commercialName: titular.nombreComercial,
+  email: titular.correoSoporte,
 } as const;
 
 /** Plazo legal de respuesta (Código de Protección y Defensa del Consumidor, tras la Ley 31435). */
-export const complaintsResponseDays = 15;
+export const complaintsResponseDays = plazoRespuestaReclamos;
 
 export const complaintsPage = {
   path: routes.complaints,

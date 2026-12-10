@@ -1,12 +1,16 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import { brand } from '../data/site';
+import { identificacionTitular, titularCompleto } from '../data/titular.mjs';
 ---
 <Legal title="Información del sitio" imageAlt="Información del sitio web y servicios de Woki" description={`Consulta quién opera el sitio de Woki, su propósito, alcance, canales oficiales, propiedad intelectual, enlaces externos y políticas relacionadas.`}>
   <p>Esta página reúne información sobre el sitio web y el proyecto Woki App, actualmente en etapa inicial. Aquí puedes conocer el propósito de la landing, cómo contactar al equipo del proyecto y dónde consultar las condiciones y políticas disponibles.</p>
 
   <h2>1. Titular y operador</h2>
-  <p>Woki App es el nombre del proyecto de movilidad digital que se encuentra en etapa inicial; no es una razón social ni una persona jurídica constituida. El proyecto está pensado para {brand.city}, región de {brand.region}, {brand.country}. Para consultas sobre el sitio, puedes escribir a <a href="mailto:soporte@woki.pe">soporte@woki.pe</a>; para comunicaciones sobre documentos legales, utiliza <a href="mailto:legal@woki.pe">legal@woki.pe</a>.</p>
+  {titularCompleto
+    ? <p>El sitio woki.pe y el proyecto Woki App son operados por {identificacionTitular}. «Woki App» es el nombre comercial del proyecto, no una persona jurídica distinta del titular.</p>
+    : <p>Woki App es el nombre del proyecto de movilidad digital que se encuentra en etapa inicial; no es una razón social ni una persona jurídica constituida.</p>}
+  <p>El proyecto está pensado para {brand.city}, región de {brand.region}, {brand.country}. Para consultas sobre el sitio, puedes escribir a <a href="mailto:soporte@woki.pe">soporte@woki.pe</a>; para comunicaciones sobre documentos legales, utiliza <a href="mailto:legal@woki.pe">legal@woki.pe</a>.</p>
 
   <h2>2. Propósito y alcance del sitio</h2>
   <p>Esta landing presenta información sobre Woki, una plataforma tecnológica orientada a conectar a pasajeros con conductores de taxi urbano. Describe el funcionamiento previsto del servicio, sus herramientas y las opciones disponibles para pasajeros y conductores en {brand.city}.</p>

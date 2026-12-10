@@ -1,5 +1,6 @@
 import images from './images';
 import { getSiteConfig } from './site-config.mjs';
+import { titular } from './titular.mjs';
 
 const runtimeEnv = typeof process === 'undefined' ? {} : process.env;
 const siteConfig = getSiteConfig({ ...import.meta.env, ...runtimeEnv });
@@ -10,8 +11,8 @@ export const brand = {
   city: 'Cerro de Pasco',
   region: 'Pasco',
   country: 'Perú',
-  email: 'soporte@woki.pe',
-  legalEmail: 'legal@woki.pe',
+  email: titular.correoSoporte,
+  legalEmail: titular.correoLegal,
   emailIsTemporary: false,
   whatsapp: '+51 900 000 000',
   whatsappIsTemporary: true,
@@ -19,7 +20,7 @@ export const brand = {
   noIndex: siteConfig.isNoIndex,
   themeColor: '#218e97',
   demoPin: '4827',
-  legalUpdated: '17 de noviembre de 2026',
+  legalUpdated: titular.documentosActualizados,
   defaultTitle: 'Pide un taxi en Cerro de Pasco | Woki',
   defaultDescription: 'Pide tu taxi en Cerro de Pasco con Woki: conoce tu tarifa, sigue el viaje y comparte un PIN de seguridad. Descubre una forma más fácil de moverte.',
 } as const;

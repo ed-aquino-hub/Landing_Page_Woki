@@ -1,10 +1,11 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import { brand } from '../data/site';
+import { identificacionTitular, titularCompleto } from '../data/titular.mjs';
 ---
 <Legal title="Términos y condiciones del Pasajero" imageAlt="Términos y condiciones para pasajeros de Woki" description={`Consulta las condiciones para pedir un taxi como pasajero en Woki, conocer las tarifas, verificar tu viaje y usar la plataforma en Cerro de Pasco.`}>
   <h2>1. Quiénes somos y aceptación</h2>
-  <p>{brand.projectName} es un proyecto de aplicación móvil en etapa inicial, orientado a conectar pasajeros y conductores de taxi urbano. Estos términos describen las condiciones previstas para usar la plataforma y esta página; revísalos antes de utilizar el servicio. Si no estás de acuerdo, no uses la plataforma.</p>
+  <p>{brand.projectName} es un proyecto de aplicación móvil en etapa inicial, orientado a conectar pasajeros y conductores de taxi urbano.{titularCompleto && ` Su titular es ${identificacionTitular}.`} Estos términos describen las condiciones previstas para usar la plataforma y esta página; revísalos antes de utilizar el servicio. Si no estás de acuerdo, no uses la plataforma.</p>
   <h2>2. Qué es {brand.name}</h2>
   <p>{brand.name} es una plataforma tecnológica que conecta a pasajeros con conductores de taxi urbano en {brand.city}. El viaje se realiza entre el pasajero y el conductor.</p>
   <h2>3. Cuenta y requisitos</h2>
