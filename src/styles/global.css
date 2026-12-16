@@ -246,6 +246,10 @@ footer{margin-top:var(--sky)}
 .top.scrolled .pide-ghost:hover{background:#e3f3f4}
 .top nav .nav-cta-mobile{display:none}
 @media(max-width:1180px){.top nav a{padding-inline:.8rem}.bar{gap:1rem}}
+/* Nav con Nosotros y Contáctanos: sin saltos de línea y más compacto antes del menú móvil. */
+.top nav a{white-space:nowrap}
+.bar>a:first-child{flex-shrink:0}
+@media(min-width:1001px) and (max-width:1180px){.top nav{gap:.1rem;font-size:.88rem}.top nav a{padding-inline:.6rem}.audience-toggle a{padding:.4rem .65rem!important}.bar{gap:.75rem;padding-left:1.2rem}.bar-actions .pide{font-size:.85rem;padding-left:.9rem}}
 @media(max-width:1000px){
   .bar-actions{margin-left:auto}
   .pide-ghost{display:none}

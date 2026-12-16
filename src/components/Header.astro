@@ -17,6 +17,8 @@ const driverHref = currentPath === '/' ? '/#conductores' : routes.drivers;
         <a href={passengerHref} aria-current={currentPath === routes.safety ? 'page' : undefined} data-section="seguridad">Pasajeros</a>
         <a href={driverHref} aria-current={currentPath === routes.drivers ? 'page' : undefined} data-section="conductores">Conductores</a>
       </div>
+      <a href={routes.about} aria-current={currentPath === routes.about ? 'page' : undefined}>Nosotros</a>
+      <a href={routes.contact} aria-current={currentPath === routes.contact ? 'page' : undefined}>Contáctanos</a>
     </nav>
     <div class="bar-actions">
       <a class="pide" href={headerActions.download.href} data-track="cta_click" data-track-label="descargar_app" data-track-location="header">
