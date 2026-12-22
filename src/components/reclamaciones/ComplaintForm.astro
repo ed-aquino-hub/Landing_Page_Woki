@@ -8,8 +8,8 @@ import { routes } from '../../data/site';
 import type { HTMLAttributes } from 'astro/types';
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
 const endpoint = turnstileSiteKey && !complaintsProvider.pending ? '/api/reclamaciones' : '';
+const today = new Date().toISOString().slice(0, 10); // el navegador la reemplaza por la fecha del día
 const { types, documentTypes, services, steps, form } = complaintsPage;
-const today = new Date().toISOString().slice(0, 10);
 
 type Field = Pick<HTMLAttributes<'input'>, 'type' | 'autocomplete' | 'inputmode'> & { name: string; label: string; placeholder?: string; required?: boolean; maxlength?: number };
 const consumerFields: Field[] = [
@@ -47,18 +47,13 @@ const consumerFields: Field[] = [
         <label class:list={{ 'cr-span-2': field.name === 'domicilio' }}>{field.label}<input name={field.name} type={field.type ?? 'text'} autocomplete={field.autocomplete} inputmode={field.inputmode} maxlength={field.maxlength} placeholder={field.placeholder} data-cr-field={field.name} aria-describedby={`cr-error-${field.name}`} required={field.required} /><small class="field-error" id={`cr-error-${field.name}`} data-cr-error={field.name} hidden></small></label>
       ))}
     </div>
-    <label class="check cr-minor"><input type="checkbox" name="esMenor" value="si" data-cr-minor /><span>Soy menor de edad: completaré los datos de mi padre, madre o apoderado.</span></label>
-    <div class="cr-grid cr-guardian" data-cr-guardian hidden>
-      <label>Nombre del padre, madre o apoderado<input name="apoderadoNombre" type="text" maxlength="120" data-cr-field="apoderadoNombre" aria-describedby="cr-error-apoderadoNombre" /><small class="field-error" id="cr-error-apoderadoNombre" data-cr-error="apoderadoNombre" hidden></small></label>
-      <label>Documento del apoderado<input name="apoderadoDocumento" type="text" inputmode="numeric" maxlength="15" data-cr-field="apoderadoDocumento" aria-describedby="cr-error-apoderadoDocumento" /><small class="field-error" id="cr-error-apoderadoDocumento" data-cr-error="apoderadoDocumento" hidden></small></label>
-    </div>
   </fieldset>
 
   <fieldset class="cr-part">
     <legend><span aria-hidden="true">2</span>Identificación del servicio contratado</legend>
     <div class="cr-grid">
       <label>Servicio<select name="servicio" data-cr-field="servicio" aria-describedby="cr-error-servicio" required>{services.map((service) => <option value={service}>{service}</option>)}</select><small class="field-error" id="cr-error-servicio" data-cr-error="servicio" hidden></small></label>
-      <label>Fecha del servicio <span class="cr-optional">(opcional)</span><input name="fechaServicio" type="date" max={today} data-cr-field="fechaServicio" /></label>
+      <label>Fecha del servicio <span class="cr-optional">(opcional)</span><input name="fechaServicio" type="date" data-cr-field="fechaServicio" /></label>
       <label>Monto reclamado en S/ <span class="cr-optional">(opcional)</span><input name="monto" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" data-cr-field="monto" aria-describedby="cr-error-monto" /><small class="field-error" id="cr-error-monto" data-cr-error="monto" hidden></small></label>
       <label class="cr-span-2">Descripción del servicio<input name="descripcionServicio" type="text" maxlength="200" placeholder="Ej. viaje del 20/11 de Plaza Chaupimarca al hospital" data-cr-field="descripcionServicio" aria-describedby="cr-error-descripcionServicio" required /><small class="field-error" id="cr-error-descripcionServicio" data-cr-error="descripcionServicio" hidden></small></label>
     </div>

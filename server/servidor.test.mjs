@@ -17,7 +17,6 @@ const hojaValida = () => ({
   consumidor: {
     nombre: 'Ana Pérez Quispe', tipoDocumento: 'DNI', numeroDocumento: '12345678',
     domicilio: 'Jr. Ejemplo 123, Chaupimarca, Pasco', telefono: '987 654 321', correo: 'ana@correo.com',
-    esMenor: false, apoderado: null,
   },
   servicio: { tipo: 'Viaje como pasajero', fecha: '2026-11-20', monto: 6.5, descripcion: 'Viaje de Plaza Chaupimarca al hospital' },
   detalle: 'El conductor cobró un monto distinto al acordado.',
@@ -79,7 +78,6 @@ describe('validarHoja', () => {
     const resultado = validarHoja(hojaValida());
     assert.equal(resultado.ok, true);
     assert.equal(resultado.hoja.servicio.monto, 6.5);
-    assert.equal(resultado.hoja.consumidor.apoderado, null);
     assert.equal('turnstileToken' in resultado.hoja, false);
   });
 
@@ -93,14 +91,6 @@ describe('validarHoja', () => {
     const resultado = validarHoja(hoja);
     assert.equal(resultado.ok, false);
     assert.deepEqual(resultado.campos.sort(), ['correo', 'declaracion', 'monto', 'numeroDocumento', 'telefono']);
-  });
-
-  test('exige los datos del apoderado si es menor de edad', () => {
-    const hoja = hojaValida();
-    hoja.consumidor.esMenor = true;
-    assert.deepEqual(validarHoja(hoja).campos, ['apoderadoNombre', 'apoderadoDocumento']);
-    hoja.consumidor.apoderado = { nombre: 'Rosa Quispe', documento: '87654321' };
-    assert.equal(validarHoja(hoja).ok, true);
   });
 
   test('rechaza textos demasiado largos y valores fuera de lista', () => {

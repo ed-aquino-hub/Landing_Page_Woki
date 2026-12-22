@@ -55,16 +55,6 @@ export function validarHoja(cuerpo) {
   const correo = tomar('correo', consumidor.correo, largoMaximo.correo);
   if (correo && !formatoCorreo.test(correo)) errores.push('correo');
 
-  const esMenor = consumidor.esMenor === true;
-  let apoderado = null;
-  if (esMenor) {
-    const datos = consumidor.apoderado && typeof consumidor.apoderado === 'object' ? consumidor.apoderado : {};
-    apoderado = {
-      nombre: tomar('apoderadoNombre', datos.nombre, largoMaximo.apoderadoNombre),
-      documento: tomar('apoderadoDocumento', datos.documento, largoMaximo.apoderadoDocumento),
-    };
-  }
-
   const tipoServicio = serviciosReclamables.includes(servicio.tipo) ? servicio.tipo : (errores.push('servicio'), '');
   let fechaServicio = null;
   if (servicio.fecha !== null && servicio.fecha !== undefined && servicio.fecha !== '') {
@@ -86,7 +76,7 @@ export function validarHoja(cuerpo) {
     ok: true,
     hoja: {
       tipo,
-      consumidor: { nombre, tipoDocumento, numeroDocumento, domicilio, telefono, correo, esMenor, apoderado },
+      consumidor: { nombre, tipoDocumento, numeroDocumento, domicilio, telefono, correo },
       servicio: { tipo: tipoServicio, fecha: fechaServicio, monto, descripcion },
       detalle,
       pedido,
@@ -174,7 +164,6 @@ export function textoHoja(registro) {
     `Domicilio: ${c.domicilio}`,
     `Teléfono: ${c.telefono}`,
     `Correo: ${c.correo}`,
-    ...(c.esMenor && c.apoderado ? [`Menor de edad. Padre, madre o apoderado: ${c.apoderado.nombre} (${c.apoderado.documento})`] : []),
     '',
     '2. IDENTIFICACIÓN DEL SERVICIO CONTRATADO',
     `Servicio: ${s.tipo}`,

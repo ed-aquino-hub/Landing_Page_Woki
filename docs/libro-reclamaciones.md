@@ -94,9 +94,7 @@ Guarda los respaldos fuera del VPS.
     "numeroDocumento": "12345678",
     "domicilio": "Jr. Ejemplo 123, Chaupimarca, Pasco",
     "telefono": "987654321",
-    "correo": "ana@correo.com",
-    "esMenor": false,
-    "apoderado": null
+    "correo": "ana@correo.com"
   },
   "servicio": {
     "tipo": "Viaje como pasajero",
@@ -116,7 +114,6 @@ Guarda los respaldos fuera del VPS.
 Valores y reglas:
 - `tipo`: `"reclamo"` o `"queja"`.
 - `tipoDocumento`: `"DNI"`, `"Carné de extranjería"` o `"Pasaporte"`.
-- `apoderado`: `{ "nombre", "documento" }` cuando `esMenor` es `true`; si no, `null`.
 - `servicio.fecha` y `servicio.monto` pueden ser `null`.
 - `website` es un campo trampa: si llega con texto, el servidor responde `ok` sin registrar nada.
 - `turnstileToken` es el token del CAPTCHA (campo `cf-turnstile-response` del formulario).

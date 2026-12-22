@@ -14,8 +14,6 @@ export interface ComplaintPayload {
     domicilio: string;
     telefono: string;
     correo: string;
-    esMenor: boolean;
-    apoderado: { nombre: string; documento: string } | null;
   };
   servicio: { tipo: string; fecha: string | null; monto: number | null; descripcion: string };
   detalle: string;
@@ -37,8 +35,6 @@ if (form) {
   const status = form.querySelector<HTMLElement>('[data-cr-status]');
   const submit = form.querySelector<HTMLButtonElement>('[data-cr-submit]');
   const receipt = document.querySelector<HTMLElement>('[data-cr-receipt]');
-  const minor = form.querySelector<HTMLInputElement>('[data-cr-minor]');
-  const guardian = form.querySelector<HTMLElement>('[data-cr-guardian]');
   const fields = Array.from(form.querySelectorAll<Field>('[data-cr-field]'));
   const field = (name: string) => fields.find((item) => item.dataset.crField === name);
   const value = (name: string) => (field(name)?.value ?? '').trim();
@@ -50,6 +46,10 @@ if (form) {
     todayEl.dateTime = now.toISOString().slice(0, 10);
     todayEl.textContent = now.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
   }
+
+  // El calendario llega hasta hoy (en hora de Perú), no hasta el día en que se compiló la web.
+  const serviceDate = field('fechaServicio');
+  if (serviceDate instanceof HTMLInputElement) serviceDate.max = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date());
 
   const setError = (name: string, message: string) => {
     const input = field(name);
@@ -69,16 +69,6 @@ if (form) {
   fields.forEach((input) => {
     const event = input instanceof HTMLSelectElement || (input instanceof HTMLInputElement && input.type === 'checkbox') ? 'change' : 'input';
     input.addEventListener(event, () => clearError(input.dataset.crField ?? ''));
-  });
-
-  minor?.addEventListener('change', () => {
-    if (!guardian) return;
-    guardian.hidden = !minor.checked;
-    ['apoderadoNombre', 'apoderadoDocumento'].forEach((name) => {
-      const input = field(name);
-      if (input) input.required = minor.checked;
-      if (!minor.checked) clearError(name);
-    });
   });
 
   const documentPattern: Record<string, RegExp> = formatoDocumento;
@@ -107,11 +97,6 @@ if (form) {
     const amount = value('monto');
     if (amount && (Number.isNaN(Number(amount)) || Number(amount) < 0)) errors.push(['monto', 'Ingresa un monto válido.']);
 
-    if (minor?.checked) {
-      if (!value('apoderadoNombre')) errors.push(['apoderadoNombre', 'Ingresa el nombre de tu padre, madre o apoderado.']);
-      if (!value('apoderadoDocumento')) errors.push(['apoderadoDocumento', 'Ingresa el documento del apoderado.']);
-    }
-
     const declaration = field('declaracion');
     if (declaration instanceof HTMLInputElement && !declaration.checked) errors.push(['declaracion', 'Debes aceptar la declaración para enviar la hoja.']);
 
@@ -132,8 +117,6 @@ if (form) {
       domicilio: value('domicilio'),
       telefono: value('telefono'),
       correo: value('correo'),
-      esMenor: Boolean(minor?.checked),
-      apoderado: minor?.checked ? { nombre: value('apoderadoNombre'), documento: value('apoderadoDocumento') } : null,
     },
     servicio: {
       tipo: value('servicio'),

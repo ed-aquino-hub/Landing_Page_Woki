@@ -21,8 +21,6 @@ export const largoMaximo = {
   domicilio: 200,
   telefono: 20,
   correo: 254,
-  apoderadoNombre: 120,
-  apoderadoDocumento: 15,
   descripcionServicio: 200,
   detalle: 3000,
   pedido: 1500,
