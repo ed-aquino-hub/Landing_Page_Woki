@@ -1,7 +1,7 @@
 @font-face{font-family:'Open Sans Variable';font-style:normal;font-weight:300 800;font-display:swap;src:url('@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Open Sans Variable';font-style:normal;font-weight:300 800;font-display:swap;src:url('@fontsource-variable/open-sans/files/open-sans-latin-ext-wght-normal.woff2') format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
-  --cian:#218e97; --deep:#005b66; --aqua:#65d9dd; --mist:#73b6bd; --paper:#f4fafa; --ink:#0d2f34; --pin:#f5a524;
+  --cian:#218e97; --cian-fondo:#1b7f88; --deep:#005b66; --aqua:#65d9dd; --mist:#73b6bd; --paper:#f4fafa; --ink:#0d2f34; --pin:#f5a524;
   --starfield:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='190' viewBox='0 0 240 190'%3E%3Cg fill='%23e4ffff'%3E%3Ccircle cx='18' cy='24' r='1' opacity='.62'/%3E%3Ccircle cx='72' cy='61' r='.8' opacity='.42'/%3E%3Ccircle cx='132' cy='19' r='1' opacity='.52'/%3E%3Ccircle cx='208' cy='48' r='.8' opacity='.4'/%3E%3Ccircle cx='44' cy='129' r='.8' opacity='.4'/%3E%3Ccircle cx='102' cy='104' r='1' opacity='.55'/%3E%3Ccircle cx='178' cy='142' r='.8' opacity='.46'/%3E%3Ccircle cx='225' cy='174' r='1' opacity='.38'/%3E%3Ccircle cx='151' cy='82' r='.7' opacity='.38'/%3E%3Ccircle cx='14' cy='182' r='.7' opacity='.38'/%3E%3C/g%3E%3C/svg%3E");
   --logo-hole:#fff;
   --r-lg:28px; --r-md:14px; --max:1140px;
@@ -46,7 +46,7 @@ section{padding:clamp(3.5rem,8vw,6.5rem) 0}
 
 .tag{display:inline-block;background:var(--deep);color:#fff;border-radius:999px;padding:.1rem .7rem;font-weight:700;font-size:.72rem}
 
-.pin{background:var(--cian);color:#fff;border-radius:12px;text-align:center;padding:.6rem}
+.pin{background:var(--cian-fondo);color:#fff;border-radius:12px;text-align:center;padding:.6rem}
 .pin b{display:block;font-size:1.7rem;letter-spacing:.35em;padding-left:.35em}
 
 .benefits{background:#fff;padding-top:7rem}
@@ -212,7 +212,7 @@ footer{margin-top:var(--sky)}
 .audience-toggle a{padding:.42rem .9rem!important;font-weight:700;white-space:nowrap}
 .audience-toggle a[aria-current="page"]{background:#ffffff38}
 .top.scrolled .audience-toggle{border-color:#218e9733;background:#eaf6f6}
-.top.scrolled .audience-toggle a[aria-current="page"]{background:var(--cian);color:#fff}
+.top.scrolled .audience-toggle a[aria-current="page"]{background:var(--cian-fondo);color:#fff}
 .burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
 .burger span{width:22px;height:3px;border-radius:3px;background:currentColor;transition:transform .3s,opacity .3s}
 .top.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
@@ -227,7 +227,7 @@ footer{margin-top:var(--sky)}
   .top nav a:hover,.top nav a.on{background:#e3f3f4;color:var(--deep)}
   .audience-toggle{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:.35rem 0;background:#f0f8f8;border-color:#d9ebec}
   .audience-toggle a{justify-content:center;text-align:center}
-  .audience-toggle a[aria-current="page"]{background:var(--cian);color:#fff}
+  .audience-toggle a[aria-current="page"]{background:var(--cian-fondo);color:#fff}
   .top.scrolled .audience-toggle a[aria-current="page"]{color:#fff}}
 
 .pide{display:inline-flex;align-items:center;gap:.7rem;height:42px;padding:0 5px 0 1.1rem;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none;white-space:nowrap;background:#fff;color:var(--deep);transition:background .3s,color .3s,height .35s,transform .2s}
@@ -322,7 +322,7 @@ html.no-splash{--s:0s}
 
 .account-deletion-steps{display:grid;gap:.8rem;margin:1rem 0 2rem;padding:0;list-style:none}
 .account-deletion-steps li{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;gap:.9rem;padding:1rem 1.1rem;border:1px solid #d7e9eb;border-radius:16px;background:#fff;box-shadow:0 10px 26px #0030370b}
-.account-deletion-steps li>span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--cian);color:#fff;font-size:.78rem;font-weight:800}
+.account-deletion-steps li>span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--cian-fondo);color:#fff;font-size:.78rem;font-weight:800}
 
 /* Navegación con submenú para las páginas de recorrido. */
 

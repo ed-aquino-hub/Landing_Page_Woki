@@ -86,7 +86,7 @@ html.js .dr-day-card.in .dr-meter span{animation:dr-grow 1.4s cubic-bezier(.2,.7
 .dr-steps li{display:flex;gap:1rem;margin-left:19px;padding-bottom:1.6rem;border-left:2px dashed #65d9dd80}
 .dr-steps li.is-last{padding-bottom:0;border-left-color:transparent}
 .dr-step-dot{flex:none;display:grid;place-items:center;width:40px;height:40px;margin-left:-21px;border-radius:50%;background:var(--aqua);color:var(--p-ink);font-weight:800}
-.dr-steps li.is-last .dr-step-dot{background:var(--cian);color:#fff}
+.dr-steps li.is-last .dr-step-dot{background:var(--cian-fondo);color:#fff}
 html.js .dr-steps-card.in .dr-step-dot{animation:dr-pop .6s cubic-bezier(.3,1.6,.5,1) both}
 html.js .dr-steps-card.in li:nth-child(2) .dr-step-dot{animation-delay:.15s}
 html.js .dr-steps-card.in li:nth-child(3) .dr-step-dot{animation-delay:.3s}

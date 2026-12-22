@@ -35,7 +35,7 @@
 .cf-dot svg{width:16px;height:20px}
 .cf-dot path{fill:var(--aqua)}
 .cf-dot circle{fill:var(--p-ink)}
-.cf-pin{padding:.55rem .85rem;border-radius:16px;background:var(--cian);color:#fff;font-size:1.25rem;font-weight:800;letter-spacing:.2em;padding-left:calc(.85rem + .2em);font-variant-numeric:tabular-nums;box-shadow:0 0 0 8px var(--p-line)}
+.cf-pin{padding:.55rem .85rem;border-radius:16px;background:var(--cian-fondo);color:#fff;font-size:1.25rem;font-weight:800;letter-spacing:.2em;padding-left:calc(.85rem + .2em);font-variant-numeric:tabular-nums;box-shadow:0 0 0 8px var(--p-line)}
 html.js .cf-row.in :is(.cf-dot,.cf-pin){animation:cf-pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0)*120ms + .2s)}
 @keyframes cf-pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 .cf-note{margin:1.75rem 0 0;text-align:center;font-size:.9rem;color:var(--p-text)}

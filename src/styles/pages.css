@@ -85,11 +85,11 @@
 /* ---------- CTA final ---------- */
 .p-cta{padding:0 0 clamp(4rem,8vw,6rem)}
 .p-section+.p-cta,.p-faq+.p-cta{padding-top:clamp(4rem,8vw,6rem)}
-.p-cta-box{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between;padding:clamp(2.25rem,5vw,3.5rem) clamp(1.5rem,4vw,3.5rem) 5.5rem;border-radius:32px;background:var(--cian);color:#fff}
+.p-cta-box{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between;padding:clamp(2.25rem,5vw,3.5rem) clamp(1.5rem,4vw,3.5rem) 5.5rem;border-radius:32px;background:var(--cian-fondo);color:#fff}
 .p-cta-box.is-ink{background:var(--p-ink)}
 .p-cta-pin{position:absolute;right:-40px;top:-70px;width:300px;height:380px;max-width:none;opacity:.12;pointer-events:none}
 .p-cta-pin path{fill:#fff}
-.p-cta-pin circle{fill:var(--cian)}
+.p-cta-pin circle{fill:var(--cian-fondo)}
 .is-ink .p-cta-pin circle{fill:var(--p-ink)}
 .p-cta-copy{position:relative;flex:1 1 24rem}
 .page .p-cta-copy h2{font-size:clamp(1.8rem,3.6vw,2.5rem);margin-bottom:.7rem;text-wrap:balance}
