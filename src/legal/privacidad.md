@@ -137,7 +137,7 @@ Avisaremos los cambios en la aplicación antes de que se apliquen. Si cambian la
 ## 13. Datos que recoge este sitio web
 
 - **Formulario de contacto:** tu nombre, tu correo y tu mensaje, para responderte.
-- **Libro de Reclamaciones:** los datos que pide la hoja, como tu nombre, documento de identidad, domicilio, teléfono, correo y el detalle de tu reclamo. Se guardan en el servidor de Woki Taxi y se usan solo para atenderlo.
+- **Libro de Reclamaciones:** los datos que pide la hoja, como tu nombre, documento de identidad, domicilio, teléfono, correo y el detalle de tu reclamo. Se guardan en el servidor de Woki Taxi y se usan solo para atenderlo. Guardamos además una copia de seguridad en Cloudflare R2.
 - **Seguridad de los formularios:** Cloudflare Turnstile comprueba que quien los envía es una persona, con datos técnicos como la dirección IP y el navegador.
 - **Correos:** Resend envía el mensaje a soporte y la copia de tu hoja a tu correo.
 - **Analítica:** solo si la aceptas. Se explica en la Política de Cookies.
