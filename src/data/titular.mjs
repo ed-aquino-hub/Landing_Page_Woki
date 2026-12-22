@@ -13,13 +13,13 @@
 
 export const titular = {
   tipo: 'Persona natural',
-  nombre: '',
-  ruc: '',
-  domicilio: '',
-  nombreComercial: 'Woki App',
+  nombre: 'GERSON EDUARDO VERASTEGUI CRUZ',
+  ruc: '10712529232',
+  domicilio: 'JR. DIAMANTE MZ UV LT 14 URB CIUDAD REAL DE MINAS',
+  nombreComercial: 'Woki Taxi',
   correoSoporte: 'soporte@woki.pe',
   correoLegal: 'legal@woki.pe',
-  documentosActualizados: '17 de noviembre de 2026',
+  documentosActualizados: '22 de diciembre de 2026',
 };
 
 /** Plazo legal de respuesta del Libro de Reclamaciones, en días hábiles. */
