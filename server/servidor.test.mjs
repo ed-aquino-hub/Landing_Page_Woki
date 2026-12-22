@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { crearLimitador, ipCliente } from './comun.mjs';
+import { crearLimitador, ipCliente, verificarTurnstile } from './comun.mjs';
 import { crearManejadorContacto, validarConsulta } from './contacto.mjs';
 import { crearManejadorReclamaciones, crearRegistro, textoHoja, validarHoja } from './reclamaciones.mjs';
 
@@ -55,6 +55,22 @@ describe('comun', () => {
   test('la IP del cliente es la que añade el proxy (la última)', () => {
     assert.equal(ipCliente({ headers: { 'x-forwarded-for': '1.1.1.1, 9.9.9.9' }, socket: {} }), '9.9.9.9');
     assert.equal(ipCliente({ headers: {}, socket: { remoteAddress: '127.0.0.1' } }), '127.0.0.1');
+  });
+});
+
+describe('verificarTurnstile', () => {
+  test('registra el código de error sin mostrar la clave ni el token', async (t) => {
+    const mensajes = [];
+    t.mock.method(console, 'error', (mensaje) => mensajes.push(mensaje));
+    t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify({ success: false, 'error-codes': ['invalid-input-secret'] }), { status: 400 }));
+    assert.equal(await verificarTurnstile({ secreto: 'mi-clave', token: 'mi-token' }), false);
+    assert.match(mensajes[0], /invalid-input-secret/);
+    assert.doesNotMatch(mensajes[0], /mi-clave|mi-token/);
+  });
+
+  test('acepta una validación correcta', async (t) => {
+    t.mock.method(globalThis, 'fetch', async () => new Response('{"success":true}', { status: 200 }));
+    assert.equal(await verificarTurnstile({ secreto: 'x', token: 'y' }), true);
   });
 });
 

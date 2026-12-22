@@ -183,6 +183,7 @@ if (form) {
     const label = submit.textContent;
     submit.textContent = form.dataset.sendingLabel ?? 'Enviando…';
     if (status) status.textContent = '';
+    let serverMessage = '';
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -193,13 +194,15 @@ if (form) {
       if (!response.ok || !data.ok || !data.numero) {
         // Si el servidor marca campos inválidos que el navegador dejó pasar, se señalan.
         data.campos?.forEach((name) => setError(name, 'Revisa este dato.'));
+        // Los rechazos (datos, CAPTCHA, límite, configuración) explican su motivo; un fallo interno usa el mensaje general.
+        if (response.status < 500 || response.status === 503) serverMessage = data.message ?? '';
         throw new Error(data.message ?? 'No se pudo registrar la hoja.');
       }
       track('complaint_submit', { cta_label: payload.tipo, cta_location: 'libro_reclamaciones' });
       showReceipt(payload, data);
     } catch {
       (window as Window & { turnstile?: Turnstile }).turnstile?.reset();
-      if (status) status.textContent = form.dataset.errorMessage ?? '';
+      if (status) status.textContent = serverMessage || (form.dataset.errorMessage ?? '');
       submit.disabled = false;
       submit.textContent = label;
     }

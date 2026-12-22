@@ -89,9 +89,12 @@ export async function verificarTurnstile({ secreto, token, ip }) {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: cuerpo,
   });
-  if (!respuesta.ok) return false;
   const resultado = await respuesta.json().catch(() => ({}));
-  return resultado.success === true;
+  if (respuesta.ok && resultado.success === true) return true;
+  // Solo el código de Cloudflare: nunca la clave ni el token.
+  const codigos = Array.isArray(resultado['error-codes']) ? resultado['error-codes'].join(', ') : '';
+  console.error(`[turnstile] Validación rechazada (HTTP ${respuesta.status}): ${codigos || 'sin código'}`);
+  return false;
 }
 
 /** Envía un correo de texto con Resend. Devuelve true si Resend lo aceptó. */
