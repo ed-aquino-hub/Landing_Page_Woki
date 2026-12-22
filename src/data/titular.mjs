@@ -13,9 +13,9 @@
 
 export const titular = {
   tipo: 'Persona natural',
-  nombre: 'GERSON EDUARDO VERASTEGUI CRUZ',
+  nombre: 'Gerson Eduardo Verastegui Cruz',
   ruc: '10712529232',
-  domicilio: 'JR. DIAMANTE MZ UV LT 14 URB CIUDAD REAL DE MINAS',
+  domicilio: 'Jr. Diamante Mz. UV Lt. 14, Urb. Ciudad Real de Minas, Cerro de Pasco, Pasco',
   nombreComercial: 'Woki Taxi',
   correoSoporte: 'soporte@woki.pe',
   correoLegal: 'legal@woki.pe',

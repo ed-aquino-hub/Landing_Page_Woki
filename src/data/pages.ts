@@ -122,9 +122,9 @@ export const driversPage = {
     lead: 'Dos modelos simples, según la frecuencia con la que conduces.',
     items: [
       { ...commissionPlan, unit: 'por cada viaje completado', bullets: commissionOption.bullets?.slice(1) ?? [], action: { href: '#registro-conductor', label: 'Empezar con comisión de 15 %', track: 'plan_comision' } },
-      { ...monthlyPlan, unit: 'cuota fija al cierre de cada mes', bullets: monthlyOption.bullets?.slice(1) ?? [], action: { href: '#registro-conductor', label: 'Empezar con plan mensual', track: 'plan_mensual' } },
+      { ...monthlyPlan, unit: 'cuota fija al cierre de cada periodo de 30 días', bullets: monthlyOption.bullets?.slice(1) ?? [], action: { href: '#registro-conductor', label: 'Conocer el plan mensual', track: 'plan_mensual' } },
     ],
-    note: 'Las condiciones vigentes se confirman en la app antes de que empieces a conducir.',
+    note: 'Montos finales, con impuestos incluidos. Tu primer periodo es siempre por comisión y empieza con tu primer viaje. Las condiciones vigentes se confirman en la app antes de que empieces a conducir.',
   },
   register: {
     kicker: driverRequirements.title,
@@ -133,7 +133,7 @@ export const driversPage = {
     stepsTitle: `Regístrate en ${driverRequirements.steps.length} pasos`,
     action: { href: '#descargar', label: 'Descargar la app y registrarme', track: 'descargar_registro' },
   },
-  safety: { kicker: 'Un viaje claro para ambos', title: 'Tu seguridad también importa', highlight: 'Soporte 24/7' },
+  safety: { kicker: 'Un viaje claro para ambos', title: 'Tu seguridad también importa', highlight: 'Soporte por correo y WhatsApp' },
   faq: { kicker: 'Dudas', title: 'Preguntas de conductores', lead: 'Registro, pagos y cómo es conducir con Woki.' },
   cta: {
     titleLead: 'Tu taxi, tus horarios.',
@@ -142,8 +142,8 @@ export const driversPage = {
     actions: [{ href: routes.contact, label: 'Tengo dudas', track: 'contacto' }] satisfies PageAction[],
   },
   stickyBar: {
-    title: `${commissionPlan.price} o ${monthlyPlan.price} al mes`,
-    text: 'Tú eliges tu plan',
+    title: `${commissionPlan.price} o ${monthlyPlan.price} cada 30 días`,
+    text: 'Eliges desde tu segundo periodo',
     action: { href: '#registro-conductor', label: 'Quiero conducir', track: 'quiero_conducir' },
   },
 } as const;
@@ -182,14 +182,14 @@ export const howItWorksPage = {
         tone: 'light',
         eyebrow: 'Para pasajeros',
         title: 'Sigue y coordina tu viaje',
-        steps: ['Consulta las reseñas de otros pasajeros.', 'Sigue en el mapa cuánto falta para que llegue el taxi.', 'Coordina el punto de encuentro por chat o llamada desde la app.', 'Si los datos del taxi no coinciden, no subas y contacta a soporte.'],
+        steps: ['Consulta las reseñas de otros pasajeros.', 'Sigue en el mapa cuánto falta para que llegue el taxi.', 'Coordina el punto de encuentro por llamada o WhatsApp.', 'Si los datos del taxi no coinciden, no subas y contacta a soporte.'],
         action: { href: routes.safety, label: 'Ver la guía para pasajeros', track: 'guia_pasajeros' },
       },
       {
         tone: 'dark',
         eyebrow: 'Para conductores',
         title: 'Prepara tu perfil y elige tu plan',
-        steps: ['Prepara DNI, licencia, SOAT, inspección técnica y tarjeta de propiedad.', 'Envía los documentos y espera la revisión de tu perfil.', 'Conéctate cuando estés listo: no hay horario fijo.', 'Elige entre comisión por viaje (15 %) y plan mensual (S/ 50).'],
+        steps: ['Prepara DNI, licencia, SOAT o AFOCAT de taxi, inspección técnica, tarjeta de propiedad y antecedentes penales.', 'Envía los documentos y espera la revisión de tu perfil.', 'Conéctate cuando estés listo: no hay horario fijo.', 'Empiezas con comisión por viaje (15 %). Desde tu segundo periodo puedes pasar al plan mensual (S/ 50).'],
         action: { href: routes.drivers, label: 'Ver la guía para conductores', track: 'guia_conductores' },
       },
     ],
@@ -245,7 +245,7 @@ export const contactPage = {
       { href: routes.accountDeletion, label: 'Eliminar mi cuenta', track: 'eliminar_cuenta' },
     ] satisfies PageAction[],
   },
-  channels: { support: 'Soporte · 24/7', legal: 'Legal y privacidad', location: 'Ubicación' },
+  channels: { support: 'Soporte por correo', legal: 'Legal y privacidad', location: 'Ubicación' },
   form: {
     title: 'Cuéntanos cómo podemos ayudarte',
     intro: 'Usaremos tus datos solo para responderte. Revisa la',

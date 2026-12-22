@@ -21,10 +21,19 @@ const stripTags = (html: string) => html.replace(/<[^>]+>/g, '').trim();
 
 // Cada <h2> recibe un id (si no lo tiene) y su número "1." pasa a un indicador visual "01".
 const toc: { id: string; label: string }[] = [];
-const rawBody = await Astro.slots.render('default');
+let rawBody = await Astro.slots.render('default');
+// Los documentos de src/legal traen su propio título y su versión: el título ya está en el hero
+// y la versión se muestra en la etiqueta superior.
+let version = '';
+rawBody = rawBody.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*(?:<blockquote>([\s\S]*?)<\/blockquote>)?/, (_match, quote?: string) => {
+  version = quote ? stripTags(quote).split(' · ').slice(1).join(' · ') : '';
+  return '';
+}).replace(/<table>([\s\S]*?)<\/table>/g, '<div class="lg-table" role="group" aria-label="Tabla" tabindex="0"><table>$1</table></div>')
+  .replace(/<th><\/th>/g, '<td></td>');
 const body = rawBody.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_match, attrs: string, inner: string) => {
   const numbered = stripTags(inner).match(/^(\d+)\.\s*(.+)$/);
   const label = numbered ? numbered[2] : stripTags(inner);
+  if (numbered) attrs = attrs.replace(/\s*\bid="[^"]*"/, '');
   const existingId = attrs.match(/\bid="([^"]+)"/)?.[1];
   const id = existingId ?? slugify(label);
   toc.push({ id, label });
@@ -57,7 +66,7 @@ const body = rawBody.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_match, attrs: str
         </div>
       </aside>
       <article class="lg-doc" aria-labelledby="lg-title">
-        <p class="lg-updated">{legalPage.updatedLabel} {updated}</p>
+        <p class="lg-updated">{version || `${legalPage.updatedLabel} ${updated}`}</p>
         {toc.length > 1 && (
           <nav class="lg-toc" aria-labelledby="lg-toc-title">
             <p id="lg-toc-title">{legalPage.tocTitle}</p>

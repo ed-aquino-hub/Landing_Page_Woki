@@ -15,7 +15,7 @@ Edita `src/data/titular.mjs`; es el único archivo con datos personales del titu
 
 Con los datos completos, el sitio los muestra solo en:
 
-- **Información del sitio** (`/aviso-legal`): quién opera el sitio.
+- **Aviso legal** (`/aviso-legal`): quién opera el sitio.
 - **Política de privacidad** (`/privacidad`): titular del banco de datos y responsable del tratamiento.
 - **Términos del pasajero y del conductor**: quién es el titular.
 - **Libro de Reclamaciones**: datos del proveedor en la hoja y en la copia por correo.
@@ -23,9 +23,14 @@ Con los datos completos, el sitio los muestra solo en:
 
 ## 2. Revisión legal (recomendada antes de publicar)
 
-Los textos legales se escribieron como base y conviene que los valide un abogado:
+Los textos viven en `src/legal/*.md` y son los mismos de la app. Para actualizar uno, reemplaza el
+archivo completo: el título, la versión y el índice se generan solos. Si cambian el nombre, el RUC o el
+domicilio, cámbialos también en `src/data/titular.mjs`; `npm run check:seo` avisa si no coinciden.
+La Política de cookies sigue en `src/pages/cookies.astro`.
 
-- [ ] Información del sitio, Términos del pasajero y del conductor.
+Conviene que los valide un abogado:
+
+- [ ] Aviso legal, Términos del pasajero y del conductor.
 - [ ] Política de privacidad: proveedores (Cloudflare Turnstile, Resend, alojamiento del VPS),
       transferencias fuera del Perú y plazos de conservación.
 - [ ] Registro del banco de datos personales ante la Autoridad Nacional de Protección de Datos

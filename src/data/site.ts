@@ -7,7 +7,7 @@ const siteConfig = getSiteConfig({ ...import.meta.env, ...runtimeEnv });
 
 export const brand = {
   name: 'Woki',
-  projectName: 'Woki App',
+  projectName: titular.nombreComercial,
   city: 'Cerro de Pasco',
   region: 'Pasco',
   country: 'Perú',
@@ -79,7 +79,7 @@ export const footerNavigation = [
 ] as const;
 
 export const legalNavigation = [
-  { href: routes.legalNotice, label: 'Información del sitio' },
+  { href: routes.legalNotice, label: 'Aviso legal' },
   { href: routes.terms, label: 'Términos del pasajero' },
   { href: routes.driverTerms, label: 'Términos del conductor' },
   { href: routes.privacy, label: 'Política de privacidad' },

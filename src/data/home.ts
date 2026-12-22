@@ -49,7 +49,7 @@ export type SafetyVisual = 'plate' | 'pin' | 'route' | 'stars';
 export const safetyStages: { step: string; title: string; description: string; visual: SafetyVisual }[] = [
   { step: 'Antes de subir', title: 'Compara conductor y placa', description: 'Ves nombre, vehículo y placa. Si algo no coincide, no subas.', visual: 'plate' },
   { step: 'Al subir', title: 'Confirma con tu PIN', description: 'El conductor ingresa un código único para iniciar el viaje.', visual: 'pin' },
-  { step: 'Durante el viaje', title: 'Sigue la ruta en vivo', description: 'Mapa en tiempo real, chat y llamada sin salir de la app.', visual: 'route' },
+  { step: 'Durante el viaje', title: 'Sigue la ruta en vivo', description: 'Mapa en tiempo real y contacto con tu conductor por llamada o WhatsApp.', visual: 'route' },
   { step: 'Al llegar', title: 'Califica y ayuda a otros', description: 'Tu reseña mantiene la calidad del servicio para toda la ciudad.', visual: 'stars' },
 ];
 
@@ -62,7 +62,7 @@ export const rideSteps = [
 
 export const driverPlans = [
   { name: 'Comisión por viaje', price: '15 %', description: 'Pagas solo por viaje completado. Ideal si conduces de vez en cuando.', featured: false, badge: '' },
-  { name: 'Plan mensual', price: 'S/ 50', description: 'Cuota fija al cierre de mes. Lo demás es tuyo.', featured: true, badge: 'Si manejas a diario' },
+  { name: 'Plan mensual', price: 'S/ 50', description: 'Cuota fija al cierre de cada periodo de 30 días. Disponible desde tu segundo periodo.', featured: true, badge: 'Si manejas a diario' },
 ] as const;
 export const driverPerks = [
   'Sin horarios fijos',

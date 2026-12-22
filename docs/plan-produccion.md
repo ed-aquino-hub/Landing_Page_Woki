@@ -35,8 +35,6 @@ Revisado en las 14 páginas, a 390 px (móvil) y 1440 px (escritorio):
 
 Para confirmar con el equipo (no se cambió porque es contenido original):
 
-- **«Soporte 24/7»** aparece en Pasajeros, Conductores y Contacto. Si el soporte no atiende las 24 horas,
-  conviene cambiarlo, porque es una promesa al consumidor.
 - **La imagen Docker** no se pudo construir en el entorno de desarrollo (sin daemon de Docker).
   El servidor se probó con los mismos archivos que copia el Dockerfile; la primera construcción
   real será en el VPS.

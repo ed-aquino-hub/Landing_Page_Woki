@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadEnv } from 'vite';
 import { getSiteConfig } from '../src/data/site-config.mjs';
-import { titularCompleto } from '../src/data/titular.mjs';
+import { titular, titularCompleto } from '../src/data/titular.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -100,7 +100,9 @@ for (const file of htmlFiles) {
     .replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
   const wordCount = mainText ? mainText.split(/\s+/).length : 0;
   if (['/como-funciona', '/seguridad', '/conductores'].includes(normalizedPath)) {
-    assert(wordCount >= 300 && wordCount <= 500, `${normalizedPath}: el contenido principal tiene ${wordCount} palabras; se esperan entre 300 y 500.`);
+    // Conductores explica además periodos, pagos y vehículos alquilados.
+    const maximo = normalizedPath === '/conductores' ? 650 : 520;
+    assert(wordCount >= 300 && wordCount <= maximo, `${normalizedPath}: el contenido principal tiene ${wordCount} palabras; se esperan entre 300 y ${maximo}.`);
   }
 
   for (const [imageTag] of html.matchAll(/<img\b[^>]*>/gi)) {
@@ -169,6 +171,12 @@ if (!env.PUBLIC_TURNSTILE_SITE_KEY?.trim() || !titularCompleto) {
 } else {
   assert(Boolean(complaints && /data-endpoint="\/api\/reclamaciones"/.test(complaints.html) && /class="cf-turnstile"/.test(complaints.html)), 'Con Turnstile y titular completo, el Libro de Reclamaciones debe enviar a /api/reclamaciones con CAPTCHA.');
 }
+// Los textos legales (src/legal) llevan escritos los datos del titular: deben coincidir con titular.mjs.
+if (titularCompleto) for (const route of ['/aviso-legal', '/terminos', '/terminos-conductor', '/privacidad']) {
+  const html = pageByPath.get(route)?.html ?? '';
+  for (const dato of [titular.nombre, titular.ruc, titular.domicilio]) assert(html.includes(dato), `${route}: no aparece «${dato}», el dato de src/data/titular.mjs.`);
+}
+for (const page of pages) assert(!/Woki App\b/.test(page.html), `${page.relative}: usa «Woki App»; el nombre comercial es «${titular.nombreComercial}».`);
 for (const page of pages) assert(!/href=["']mailto:[^"']+@(example\.(?:com|org)|localhost)(?:["'])/i.test(page.html), `${page.relative}: contiene un enlace de correo de ejemplo.`);
 for (const page of pages) assert(!/href=["']https:\/\/wa\.me\//i.test(page.html), `${page.relative}: contiene un enlace de WhatsApp temporal.`);
 

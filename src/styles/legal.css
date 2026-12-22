@@ -33,17 +33,16 @@
 .lg-body a{color:var(--deep);font-weight:600}
 .page .lg-body h2{display:flex;gap:.75rem;align-items:baseline;margin:2.25rem 0 .6rem;font-size:clamp(1.25rem,2.4vw,1.4rem);letter-spacing:-.01em;color:var(--p-ink)}
 .lg-num{flex:none;color:var(--cian)}
-.page .lg-body h3{margin:0 0 .2rem;font-size:1.05rem}
+.page .lg-body h3{margin:1.5rem 0 .4rem;font-size:1.1rem}
 
-/* Guía para eliminar cuenta */
-.lg-body .account-guide-intro{font-size:1.1rem}
-.lg-body .account-guide-note{margin:1.5rem 0;padding:1.1rem 1.25rem;border-left:4px solid var(--cian);border-radius:0 14px 14px 0;background:var(--p-soft)}
-.page .lg-body .account-guide-note h2{margin-top:0}
-.lg-body .account-guide-note p{margin:0;font-size:.98rem}
-.lg-body .account-deletion-steps{display:grid;gap:.6rem;padding:0;list-style:none}
-.lg-body .account-deletion-steps li{display:flex;gap:1rem;align-items:flex-start;margin:0;padding:.9rem 1.1rem;border:1px solid var(--p-line);border-radius:16px}
-.lg-body .account-deletion-steps li>span{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--deep);color:#fff;font-size:.85rem;font-weight:800;line-height:1}
-.lg-body .account-deletion-steps p{margin:0;font-size:.95rem;line-height:1.55}
+.lg-body ol{padding-left:1.4rem}
+.page .lg-body h2+h3{margin-top:0}
+.lg-table{margin:0 0 1.25rem;overflow-x:auto;border:1px solid var(--p-line);border-radius:14px}
+.lg-table:focus-visible{outline:3px solid var(--cian);outline-offset:2px}
+.lg-table table{width:100%;min-width:34rem;border-collapse:collapse;font-size:.95rem;line-height:1.5}
+.lg-table th,.lg-table td{padding:.7rem .9rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--p-line)}
+.lg-table thead{background:var(--p-soft);color:var(--p-ink)}
+.lg-table tbody tr:last-child td{border-bottom:0}
 
 @media(max-width:900px){
   .lg-layout{grid-template-columns:1fr}

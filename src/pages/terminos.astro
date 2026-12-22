@@ -1,37 +1,8 @@
 ---
+// El texto vive en src/legal/terminos.md: para actualizarlo, reemplaza ese archivo completo.
 import Legal from '../layouts/Legal.astro';
-import { brand } from '../data/site';
-import { identificacionTitular, titularCompleto } from '../data/titular.mjs';
+import { Content } from '../legal/terminos.md';
 ---
-<Legal title="Términos y condiciones del Pasajero" imageAlt="Términos y condiciones para pasajeros de Woki" description={`Consulta las condiciones para pedir un taxi como pasajero en Woki, conocer las tarifas, verificar tu viaje y usar la plataforma en Cerro de Pasco.`}>
-  <h2>1. Quiénes somos y aceptación</h2>
-  <p>{brand.projectName} es un proyecto de aplicación móvil en etapa inicial, orientado a conectar pasajeros y conductores de taxi urbano.{titularCompleto && ` Su titular es ${identificacionTitular}.`} Estos términos describen las condiciones previstas para usar la plataforma y esta página; revísalos antes de utilizar el servicio. Si no estás de acuerdo, no uses la plataforma.</p>
-  <h2>2. Qué es {brand.name}</h2>
-  <p>{brand.name} es una plataforma tecnológica que conecta a pasajeros con conductores de taxi urbano en {brand.city}. El viaje se realiza entre el pasajero y el conductor.</p>
-  <h2>3. Cuenta y requisitos</h2>
-  <ul>
-    <li>Debes ser mayor de 18 años para crear una cuenta.</li>
-    <li>Debes brindar datos reales y mantenerlos actualizados.</li>
-    <li>Eres responsable de la seguridad de tu cuenta y de tu teléfono.</li>
-  </ul>
-  <h2>4. Viajes, tarifas y pagos</h2>
-  <p>La tarifa se muestra o se acuerda en la app antes de iniciar el viaje. El pago se realiza en efectivo o con Yape directamente al conductor, según lo elegido.</p>
-  <h2>5. PIN de seguridad</h2>
-  <p>Cada viaje usa un PIN único. Entrégalo solo al conductor que llegó por tu viaje y compruébalo con la placa y los datos que ves en la app.</p>
-  <h2>6. Conducta</h2>
-  <ul>
-    <li>Trata con respeto a conductores y pasajeros.</li>
-    <li>No uses {brand.name} para fines ilegales ni para suplantar a otras personas.</li>
-    <li>Cancela con anticipación cuando no puedas realizar el viaje.</li>
-  </ul>
-  <h2>7. Disponibilidad y responsabilidad</h2>
-  <p>Trabajamos para que el servicio funcione siempre, pero no garantizamos que esté libre de interrupciones. {brand.name} no se responsabiliza por hechos fuera de su control, dentro de lo permitido por la ley.</p>
-  <h2>8. Propiedad intelectual</h2>
-  <p>Los nombres, logotipo, diseño y contenidos de {brand.projectName} se usan como parte del proyecto o con autorización de sus titulares. No puedes copiarlos ni usarlos sin autorización.</p>
-  <h2>9. Cambios en estos términos</h2>
-  <p>Podemos actualizar estos términos. Publicaremos la nueva versión en esta página con su fecha de actualización.</p>
-  <h2>10. Ley aplicable</h2>
-  <p>Estos términos se rigen por las leyes de la República del Perú.</p>
-  <h2>11. Contacto</h2>
-  <p>Para consultas o reclamos escríbenos a {brand.email}.</p>
+<Legal title="Términos y condiciones del Pasajero" imageAlt="Términos y condiciones para pasajeros de Woki" description="Consulta las condiciones para pedir un taxi como pasajero en Woki, conocer las tarifas, verificar tu viaje y usar la plataforma en Cerro de Pasco.">
+  <Content />
 </Legal>
