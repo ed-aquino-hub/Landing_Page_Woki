@@ -100,7 +100,7 @@ export const driversPage = {
     primary: { href: '#registro-conductor', label: 'Regístrate como conductor', track: 'registro_conductor' },
     secondary: { href: '#planes', label: 'Ver planes', track: 'ver_planes' },
     imageAlt: `Conductor de Woki sonriendo al volante de su taxi en ${brand.city}`,
-    request: { tag: 'Nueva solicitud', fare: homeDemoTrip.fare, place: 'Plaza Chaupimarca', meta: '0.8 km · Yape', accept: 'Aceptar', adjustments: ['+S/1', '+S/2'] },
+    request: { tag: 'Nueva solicitud', fare: homeDemoTrip.fare, place: 'Plaza Chaupimarca', meta: '0.8 km · Billetera', accept: 'Aceptar', adjustments: ['+S/1', '+S/2'] },
   },
   nav: [
     { id: 'dia', label: 'Tu día' },
@@ -113,7 +113,7 @@ export const driversPage = {
     kicker: 'Tu día con Woki',
     title: 'Tú decides cuándo y qué viajes',
     lead: 'Conéctate, revisa, ajusta tu tarifa y cierra el día con tus números a la vista.',
-    online: 'En línea',
+    online: 'Conectado',
     earnings: { label: 'Ganado hoy', value: 42 },
   },
   plans: {
@@ -189,7 +189,7 @@ export const howItWorksPage = {
         tone: 'dark',
         eyebrow: 'Para conductores',
         title: 'Prepara tu perfil y elige tu plan',
-        steps: ['Prepara DNI, licencia, SOAT o AFOCAT de taxi, inspección técnica, tarjeta de propiedad y antecedentes penales.', 'Envía los documentos y espera la revisión de tu perfil.', 'Conéctate cuando estés listo: no hay horario fijo.', 'Empiezas con comisión por viaje (15 %). Desde tu segundo periodo puedes pasar al plan mensual (S/ 50).'],
+        steps: ['Prepara tu documento de identidad, licencia, SOAT o AFOCAT de taxi, inspección técnica, tarjeta de propiedad y antecedentes penales.', 'Envía los documentos y espera la revisión de tu perfil.', 'Conéctate cuando estés listo: no hay horario fijo.', 'Empiezas con comisión por viaje (15 %). Desde tu segundo periodo puedes pasar al plan mensual (S/ 50).'],
         action: { href: routes.drivers, label: 'Ver la guía para conductores', track: 'guia_conductores' },
       },
     ],

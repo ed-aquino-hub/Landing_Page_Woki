@@ -28,7 +28,7 @@ export const passengerJourney: JourneyStep[] = [
   { title: 'Pides en segundos', description: 'Dices dónde estás y a dónde vas. Nada más.', detail: 'Añade una referencia, como “frente al grifo”, para que el conductor te ubique.', visual: { type: 'pills', items: ['Recogida', 'Destino', 'Referencia opcional'] } },
   { title: 'Comparas antes de subir', description: 'Compara los datos que aparecen en la app con el taxi.', detail: 'Revisa nombre, vehículo y placa. Si algo no coincide, no subas.', visual: { type: 'checks', items: ['Conductor', 'Vehículo', 'Placa'] } },
   { title: 'Confirmas con tu PIN', description: 'El conductor ingresa un código único antes de iniciar.', detail: 'El viaje empieza solo cuando el conductor ingresa tu PIN.', visual: { type: 'pin', label: 'PIN de ejemplo', value: brand.demoPin } },
-  { title: 'Llegas, pagas y calificas', description: 'Efectivo o Yape. Tu reseña ayuda a otros.', detail: 'Sigue el recorrido, coordina por llamada o WhatsApp y, al final, califica al conductor.', visual: { type: 'pills', items: ['Efectivo', 'Yape', '★★★★★'] } },
+  { title: 'Llegas, pagas y calificas', description: 'Efectivo o billetera digital. Tu reseña ayuda a otros.', detail: 'Sigue el recorrido, coordina por llamada o WhatsApp y, al final, califica al conductor.', visual: { type: 'pills', items: ['Efectivo', 'Billetera digital', '★★★★★'] } },
 ];
 
 export const passengerSafetyTools: LabeledItem[] = [
@@ -54,14 +54,14 @@ export const passengerFaqs: QuestionItem[] = [
   { question: '¿Qué hago si algo no coincide?', answer: `No subas. Revisa conductor, vehículo y placa en la app y escríbenos a ${brand.email}.` },
   { question: '¿Puedo seguir mi viaje?', answer: 'Sí. Ves al conductor en el mapa y el tiempo de llegada.' },
   { question: '¿Puedo hablar con mi conductor?', answer: 'Sí. Cuando aceptas su oferta, puedes llamarlo o escribirle por WhatsApp hasta que termine el viaje.' },
-  { question: '¿Cómo pago mi viaje?', answer: 'Puedes pagar en efectivo o con Yape directamente al conductor.' },
+  { question: '¿Cómo pago mi viaje?', answer: 'Puedes pagar al conductor en efectivo o con una billetera digital, como Yape o Plin.' },
 ];
 
 export const driverJourney: JourneyStep[] = [
-  { title: 'Te conectas cuando quieras', description: 'Activas “En línea” y recibes solicitudes cerca de ti.', detail: 'Puedes conectarte y desconectarte cuando quieras. No hay horarios fijos.', visual: { type: 'pills', items: ['En línea', 'Sin horarios fijos'] } },
+  { title: 'Te conectas cuando quieras', description: 'Tocas «Conectarme» y recibes solicitudes cerca de ti.', detail: 'Puedes conectarte y desconectarte cuando quieras. No hay horarios fijos.', visual: { type: 'pills', items: ['Conectado', 'Sin horarios fijos'] } },
   { title: 'Ves el viaje completo', description: 'Antes de aceptar, todo está a la vista.', detail: 'Recogida, destino, distancia, tiempo y forma de pago, antes de decidir si aceptas.', visual: { type: 'pills', items: ['Recogida', 'Destino', 'Distancia', 'Pago'] } },
   { title: 'Participas en tu tarifa', description: 'Acepta la propuesta o súmale un poco.', detail: 'Revisa la propuesta y elige si la aceptas o ajustas con las opciones disponibles.', visual: { type: 'fare', base: 8, currency: 'S/', adjustments: [1, 2, 3], label: 'Tarifa de ejemplo' } },
-  { title: 'Cierras con tus números', description: 'Lo ganado hoy y tu porcentaje de aceptación, a la vista.', detail: 'Consultas lo ganado en el día y tu porcentaje de aceptación.', visual: { type: 'earnings', items: ['Ganado hoy', '% aceptación'] } },
+  { title: 'Cierras con tus números', description: 'Lo ganado hoy y en la semana, a la vista.', detail: 'Consultas lo ganado en el día, en la semana y tu historial de viajes.', visual: { type: 'earnings', items: ['Ganado hoy', 'Esta semana'] } },
 ];
 
 export const driverSafety: LabeledItem[] = [
@@ -74,7 +74,7 @@ export const driverSafety: LabeledItem[] = [
 export const driverRequirements = {
   title: 'Requisitos y registro',
   subtitle: 'Prepara estos datos para enviar tu perfil a revisión.',
-  requirements: ['Licencia de conducir', 'DNI', 'SOAT o AFOCAT vigente, para servicio de taxi', 'Inspección técnica vehicular', 'Tarjeta de propiedad', 'Certificado de antecedentes penales', 'Foto con tu DNI'],
+  requirements: ['Licencia de conducir', 'Documento de identidad (DNI, carné de extranjería o CPP)', 'SOAT o AFOCAT vigente, para servicio de taxi', 'Inspección técnica vehicular', 'Tarjeta de propiedad', 'Certificado de antecedentes penales', 'Foto con tu documento'],
   steps: [
     { title: 'Elige perfil de conductor', description: 'Selecciónalo al crear tu cuenta en la app.' },
     { title: 'Envía tus documentos', description: 'Completa tus datos y adjunta la información solicitada.' },
@@ -87,7 +87,7 @@ export const driverFaqs: QuestionItem[] = [
   { question: '¿Puedo elegir mis viajes?', answer: 'Sí. Puedes revisar la información de cada solicitud y decidir si la aceptas.' },
   { question: '¿Puedo ajustar la tarifa?', answer: 'Puedes aceptar la propuesta o elegir un ajuste entre las opciones que muestre la app.' },
   { question: '¿Puedo conectarme a cualquier hora?', answer: 'Puedes conectarte cuando quieras; no hay horarios fijos.' },
-  { question: '¿Cuándo recibo mi pago?', answer: 'El pasajero te paga directamente, en efectivo o con Yape, al terminar el viaje.' },
+  { question: '¿Cuándo recibo mi pago?', answer: 'El pasajero te paga directamente, en efectivo o con billetera digital, al terminar el viaje.' },
   { question: '¿Cuándo pago a Woki?', answer: 'Cada periodo dura 30 días y empieza con tu primer viaje. Al cierre tienes un día de gracia para pagar por Yape. Si no pagas, tu perfil se bloquea hasta que confirmemos tu pago.' },
   { question: '¿Puedo trabajar con un auto que no es mío?', answer: 'Sí, con uno alquilado o prestado. Debe tener todos sus documentos en regla, con SOAT o AFOCAT para taxi. Subes el contrato o, si no tienes, declaras en la app que el dueño te autoriza.' },
 ];
@@ -105,7 +105,7 @@ export const passengerFinalDestination = {
 export const faqs: { question: string; answer: string }[] = [
   { question: `¿Dónde funciona ${brand.name}?`, answer: `${brand.name} está disponible en ${brand.city} y alrededores. Pronto llegaremos a más ciudades.` },
   { question: '¿Qué datos puedo comparar antes de subir?', answer: 'Compara el nombre, el vehículo y la placa que aparecen en la app con el taxi. El PIN se usa para iniciar el viaje.' },
-  { question: '¿Cómo pago mi viaje?', answer: 'Puedes pagar en efectivo o con Yape directamente al conductor.' },
+  { question: '¿Cómo pago mi viaje?', answer: 'Puedes pagar al conductor en efectivo o con una billetera digital, como Yape o Plin.' },
   { question: '¿Puedo seguir mi viaje en tiempo real?', answer: 'Sí. Ves al conductor en el mapa, su placa, su vehículo y el tiempo de llegada. Cuando aceptas su oferta, también puedes llamarlo o escribirle por WhatsApp.' },
   { question: '¿Cómo me registro como conductor?', answer: 'Descarga la app, elige la opción de conductor y sube tus documentos. Nuestro equipo los revisa y te activa.' },
 ];

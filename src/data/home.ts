@@ -12,7 +12,7 @@ export const homeHero = {
   trust: [
     { label: 'Datos del taxi a la vista', iconPath: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3zM9 12l2 2 4-4' },
     { label: 'PIN en cada viaje', iconPath: 'M7 11V8a5 5 0 0110 0v3M6 11h12v9H6z' },
-    { label: 'Efectivo o Yape', iconPath: 'M3 7h18v11H3zM16 12.5h2' },
+    { label: 'Efectivo o billetera digital', iconPath: 'M3 7h18v11H3zM16 12.5h2' },
   ],
 } as const;
 
@@ -57,7 +57,7 @@ export const rideSteps = [
   { title: 'Dices a dónde vas', description: 'Origen, destino y una referencia local, como “frente al grifo, puerta azul”.' },
   { title: 'Ves la tarifa antes', description: 'Sabes cuánto pagarás antes de confirmar. Sin sorpresas al llegar.' },
   { title: 'Un conductor acepta', description: 'Recibes sus datos, la placa y el tiempo de llegada al instante.' },
-  { title: 'Llegas y pagas fácil', description: 'En efectivo o con Yape, directo al conductor. Luego calificas.' },
+  { title: 'Llegas y pagas fácil', description: 'En efectivo o con billetera digital, directo al conductor. Luego calificas.' },
 ] as const;
 
 export const driverPlans = [
@@ -67,7 +67,7 @@ export const driverPlans = [
 export const driverPerks = [
   'Sin horarios fijos',
   'Tarifa visible antes de aceptar',
-  'Cobro directo: efectivo o Yape',
+  'Cobro directo: efectivo o billetera digital',
   'Solicitudes cerca de ti',
 ] as const;
 
