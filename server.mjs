@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { crearManejadorApp } from './server/app.mjs';
 import { crearManejadorContacto } from './server/contacto.mjs';
 import { crearManejadorReclamaciones } from './server/reclamaciones.mjs';
 
@@ -12,6 +13,9 @@ const dataDir = resolve(process.env.DATA_DIR || resolve(appDir, 'data'));
 const port = Number(process.env.PORT || 8080);
 const siteUrl = process.env.PUBLIC_SITE_URL || 'https://woki.pe';
 const rutas = {
+  // El QR: a Google Play o, mientras tanto, a «Descargar la app» (server/app.mjs).
+  '/app': crearManejadorApp(),
+  '/app/': crearManejadorApp(),
   '/api/contact': crearManejadorContacto({ siteUrl }),
   '/api/reclamaciones': crearManejadorReclamaciones({ siteUrl, dir: resolve(dataDir, 'reclamaciones') }),
 };

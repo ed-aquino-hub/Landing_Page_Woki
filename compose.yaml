@@ -11,6 +11,8 @@ services:
         PUBLIC_TURNSTILE_SITE_KEY: ${PUBLIC_TURNSTILE_SITE_KEY:-}
     environment:
       PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://woki.pe}
+      # También en el servidor: woki.pe/app (el QR) lleva a esta ficha de Play (server/app.mjs).
+      PUBLIC_GOOGLE_PLAY_URL: ${PUBLIC_GOOGLE_PLAY_URL:-}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-}

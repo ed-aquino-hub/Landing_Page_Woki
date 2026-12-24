@@ -69,7 +69,7 @@ Define las variables en `.env`, tanto en local como en el VPS. `.env.example` mu
 | --- | --- |
 | `PUBLIC_SITE_URL` | Dominio canónico. Déjala vacía para usar el valor por defecto; en producción define la URL oficial. |
 | `PUBLIC_NOINDEX` | Control manual: `true` añade `noindex,nofollow`, bloquea robots y omite el sitemap. |
-| `PUBLIC_GOOGLE_PLAY_URL` | URL real de la ficha de Woki en Play Store. Vacía, la app se muestra como próximamente y no se añade MobileApplication. |
+| `PUBLIC_GOOGLE_PLAY_URL` | URL real de la ficha de Woki en Play Store. Vacía, la app se muestra como próximamente y no se añade MobileApplication. Va también como variable del servidor: `woki.pe/app` (el QR) redirige a esa ficha y, vacía, a «Descargar la app» del inicio (`server/app.mjs`). |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Clave pública de Cloudflare Turnstile que muestra el CAPTCHA. |
 | `TURNSTILE_SECRET_KEY` | Clave privada para validar el token de Turnstile en el servidor. |
 | `RESEND_API_KEY` | Clave privada de Resend para enviar los correos de Contacto y del Libro de Reclamaciones. |

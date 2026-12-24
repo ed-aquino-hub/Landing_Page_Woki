@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { crearManejadorApp, destinoApp } from './app.mjs';
 import { crearLimitador, ipCliente, verificarTurnstile } from './comun.mjs';
 import { crearManejadorContacto, validarConsulta } from './contacto.mjs';
 import { crearManejadorReclamaciones, crearRegistro, textoHoja, validarHoja } from './reclamaciones.mjs';
@@ -242,5 +243,29 @@ describe('POST /api/contact', () => {
     assert.equal(correos[0].to, 'soporte@woki.pe');
     assert.equal(correos[0].replyTo, 'ana@correo.com');
     await servidor.cerrar();
+  });
+});
+
+describe('woki.pe/app, el QR', () => {
+  test('sin la ficha de Play, lleva a «Descargar la app» del inicio', () => {
+    assert.equal(destinoApp({}), '/#descargar');
+    assert.equal(destinoApp({ PUBLIC_GOOGLE_PLAY_URL: '  ' }), '/#descargar');
+    assert.equal(destinoApp({ PUBLIC_GOOGLE_PLAY_URL: 'javascript:alert(1)' }), '/#descargar');
+  });
+
+  test('con la ficha de Play, lleva a Google Play', () => {
+    const play = 'https://play.google.com/store/apps/details?id=pe.woki.app';
+    assert.equal(destinoApp({ PUBLIC_GOOGLE_PLAY_URL: play }), play);
+  });
+
+  test('responde con una redirección temporal', async () => {
+    const { url, cerrar } = await levantar(crearManejadorApp({}));
+    try {
+      const respuesta = await fetch(`${url}/app`, { redirect: 'manual' });
+      assert.equal(respuesta.status, 302);
+      assert.equal(respuesta.headers.get('location'), '/#descargar');
+    } finally {
+      await cerrar();
+    }
   });
 });
