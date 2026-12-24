@@ -1,6 +1,6 @@
 # AVISO LEGAL
 
-> Woki Taxi · Versión 1.0 · Vigente desde el 22 de diciembre de 2026
+> Woki Taxi · Versión 1.1 · Vigente desde el 24 de diciembre de 2026
 
 ## 1. Titular
 
@@ -30,9 +30,9 @@ El software, el diseño, los textos y los demás elementos de la aplicación per
 
 La aplicación usa servicios de terceros, que tienen sus propias condiciones:
 
-- **Google Maps:** el mapa, las sugerencias del buscador y la ubicación del lugar elegido. Su uso está sujeto a los Términos Adicionales de Google Maps ([maps.google.com/help/terms_maps](https://maps.google.com/help/terms_maps)) y a la Política de Privacidad de Google ([policies.google.com/privacy](https://policies.google.com/privacy)), en sus versiones vigentes.
-- **OpenStreetMap:** los datos con los que Woki Taxi calcula las rutas en su propio servidor. Rutas con datos de © colaboradores de OpenStreetMap, disponibles bajo la licencia ODbL ([openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)).
+- **Google Maps:** el mapa, las sugerencias del buscador, la ubicación del lugar elegido y el cálculo de las rutas. Su uso está sujeto a los Términos Adicionales de Google Maps ([maps.google.com/help/terms_maps](https://maps.google.com/help/terms_maps)) y a la Política de Privacidad de Google ([policies.google.com/privacy](https://policies.google.com/privacy)), en sus versiones vigentes.
 - **Firebase, de Google:** el envío de notificaciones al celular.
+- **WhatsApp Business, de Meta:** el envío del código para confirmar el celular al crear la cuenta.
 
 ## 6. Ley aplicable
 

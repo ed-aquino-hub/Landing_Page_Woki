@@ -1,6 +1,6 @@
 # TÉRMINOS Y CONDICIONES DEL CONDUCTOR
 
-> Woki Taxi · Versión 1.0 · Vigente desde el 22 de diciembre de 2026
+> Woki Taxi · Versión 1.2 · Vigente desde el 24 de diciembre de 2026
 
 **Titular:** Gerson Eduardo Verastegui Cruz, persona natural con RUC N.º 10712529232, con domicilio en Jr. Diamante Mz. UV Lt. 14, Urb. Ciudad Real de Minas, Cerro de Pasco, Pasco, Perú. En estos Términos, «Woki Taxi» designa tanto a la plataforma como a su titular.
 
@@ -22,19 +22,19 @@ Están a tu cargo el vehículo, su mantenimiento, el combustible, los seguros, l
 
 Debes tener 18 años o más y presentar desde la aplicación:
 
-- DNI vigente y una foto tuya sosteniéndolo;
+- documento de identidad vigente (DNI, carné de extranjería o carné de permiso temporal de permanencia) y una foto tuya sosteniéndolo;
 - licencia de conducir clase A, categoría II-a o superior, vigente;
 - SOAT o certificado de AFOCAT vigente y **emitido para servicio de taxi**; no se acepta uno de uso particular;
 - certificado de inspección técnica vehicular vigente, cuando le corresponda al vehículo por su antigüedad;
 - tarjeta de propiedad o de identificación vehicular;
 - foto del vehículo con la placa visible;
-- certificado de antecedentes penales, que tú mismo obtienes y entregas con tu consentimiento expreso para que Woki Taxi verifique que es auténtico.
+- certificado de antecedentes penales, que tú mismo obtienes y entregas con tu consentimiento expreso para que Woki Taxi verifique que es auténtico. Tiene una vigencia de 3 meses: después debes subir uno nuevo.
 
 Además, declaras que cuentas con la autorización municipal y los demás permisos que la ley exige para prestar el servicio de taxi, y que los mantendrás vigentes. Woki Taxi puede pedirte que los presentes.
 
 ## 4. Revisión y aprobación
 
-Una persona del equipo de Woki Taxi revisa tus documentos y los compara con las consultas oficiales disponibles, como las del MTC, la SUNARP, la SBS, la APESEG o el Poder Judicial. Puede aprobarlos, devolvértelos para que los corrijas o rechazarlos, y te indicará el motivo. Hasta que te aprueben no recibirás solicitudes.
+Una persona del equipo de Woki Taxi revisa tus documentos y los compara con las consultas oficiales disponibles, como las del MTC, la SUNARP, la SBS, la APESEG o el Poder Judicial. Puede aprobarlos, devolvértelos para que los corrijas o rechazarlos, y te indicará el motivo. Sin todos tus documentos aprobados, incluido el certificado de antecedentes, no puedes conectarte ni recibir solicitudes.
 
 La aprobación significa que tus documentos estaban en regla el día de la revisión. No es una certificación oficial.
 
@@ -42,10 +42,10 @@ La aprobación significa que tus documentos estaban en regla el día de la revis
 
 Debes mantener vigentes tu licencia, tus seguros, la inspección técnica y tus permisos mientras uses la aplicación.
 
-- **Documento vencido.** No recibirás solicitudes hasta que subas el nuevo y se apruebe.
+- **Documento vencido o que falta.** No recibirás solicitudes hasta que subas el que corresponde y se apruebe.
 - **Licencia suspendida, retenida, cancelada o inhabilitada,** por acumulación de puntos en tu récord de conductor o por otro motivo. Debes dejar de conectarte de inmediato y avisar a soporte en un máximo de 48 horas. Ocultarlo o seguir trabajando es una falta grave.
 - **Documentos que no coinciden entre sí.** Tienes 5 días hábiles para aclararlo; después, tu cuenta se suspende hasta que lo hagas.
-- **Documento falso, adulterado o de otra persona.** Tu cuenta se suspende de inmediato y, si se confirma, se cierra. Woki Taxi puede informarlo a las autoridades.
+- **Documento falso, adulterado o de otra persona.** Tu cuenta se suspende de inmediato y, si se confirma, la suspensión queda sin fecha de término. Woki Taxi puede informarlo a las autoridades.
 
 ## 6. Tu vehículo
 
@@ -73,7 +73,7 @@ Woki Taxi fija hasta qué fecha puedes usar el vehículo, según el contrato o l
 - Si el dueño te retira el permiso, deja de usarlo en la aplicación de inmediato y avisa a soporte.
 - Woki Taxi puede pedirte una autorización escrita del dueño, por ejemplo ante un accidente o un reclamo suyo. Tienes 3 días hábiles para presentarla.
 - Si el dueño informa que no te autorizó, Woki Taxi puede suspender el uso de ese vehículo mientras revisa el caso.
-- Si tu declaración es falsa, tu cuenta se cierra y respondes ante el dueño, los pasajeros y Woki Taxi por los daños que hayas causado.
+- Si tu declaración es falsa, tu cuenta se suspende sin fecha de término y respondes ante el dueño, los pasajeros y Woki Taxi por los daños que hayas causado.
 
 El alquiler o préstamo es un acuerdo entre el dueño y tú. Woki Taxi no participa en él ni responde por sus pagos, plazos o condiciones.
 
@@ -83,6 +83,8 @@ El alquiler o préstamo es un acuerdo entre el dueño y tú. Woki Taxi no partic
 2. Cuando el pasajero ya está en tu vehículo, te dicta el PIN de inicio.
 3. Al llegar, cobras el precio acordado directamente al pasajero, en efectivo o con billetera digital.
 4. Después de pagarte, el pasajero te dicta el PIN de fin y el viaje queda cerrado.
+
+**Llegada.** Toca «Llegué al punto» cuando estés en el recojo. Si estás lejos, la aplicación te lo pregunta y guarda dónde lo marcaste.
 
 **Precio.** El precio acordado no cambia una vez iniciado el viaje. No puedes cobrar más por espera, desvíos, peajes ni otros conceptos.
 
@@ -97,6 +99,8 @@ El alquiler o préstamo es un acuerdo entre el dueño y tú. Woki Taxi no partic
 ## 8. Si te quedas sin señal o no te pagan
 
 **Sin señal.** Si pierdes la señal durante un viaje, el pasajero puede cerrarlo indicando que llegó y pagó. Cuando recuperes la señal, la aplicación te preguntará si te pagó. Si no respondes en 24 horas, el viaje se da por pagado, salvo que el pasajero lo haya cerrado lejos del destino o sin compartir su ubicación: en ese caso decide un operador. Si no estás de acuerdo con el resultado, puedes reclamar a soporte.
+
+**El pasajero no puede darte el PIN de fin.** Si se le apagó el celular, puedes cerrar el viaje indicando que ya cobraste. El pasajero podrá confirmarlo o reportar lo contrario.
 
 **Viaje no pagado.** Repórtalo desde la aplicación. Una persona revisa el caso y escucha a ambos. Si se confirma, el pasajero no podrá pedir viajes hasta pagarte. La deuda es del pasajero contigo: te la paga directamente, y debes confirmar cuando la recibas. Woki Taxi no garantiza ese pago ni lo asume.
 
@@ -129,7 +133,7 @@ La aplicación te muestra las fechas de inicio y de cierre de cada periodo.
 ### 9.4 Aviso, día de gracia y bloqueo
 
 1. **Aviso.** La aplicación te recuerda el cierre 5 días antes.
-2. **Cierre.** Al terminar el periodo, la aplicación te muestra tu estado de cuenta, con el detalle de tus viajes y el monto por pagar, y te avisa que tu acceso se bloqueará si no pagas.
+2. **Cierre.** Al terminar el periodo, la aplicación te muestra tu estado de cuenta, con el detalle de tus viajes y el monto por pagar. El día de gracia, a primera hora, te avisamos con el monto y te recordamos que tu acceso se bloqueará si no pagas.
 3. **Día de gracia.** Tienes hasta la medianoche del día siguiente al cierre para pagar y subir tu comprobante. Ese día puedes seguir trabajando; si haces un viaje, empieza tu siguiente periodo.
 4. **Bloqueo.** Si no subes el comprobante en ese plazo, tu perfil de conductor se bloquea automáticamente y no recibirás solicitudes. Si estabas en un viaje, lo terminas con normalidad.
 5. **Reactivación.** Un operador revisa tu comprobante en un máximo de 24 horas y, cuando lo confirma, tu perfil se reactiva. Si ya habías iniciado el siguiente periodo, conservas solo los días que le queden.
@@ -158,9 +162,9 @@ Woki Taxi te avisará cualquier cambio en la comisión o en la membresía con al
 
 ## 10. Ubicación y datos que ve el pasajero
 
-Mientras estás conectado o en un viaje, la aplicación usa tu ubicación para mostrarte solicitudes cercanas, mostrar tu posición al pasajero y registrar el recorrido. Android muestra durante ese tiempo una notificación permanente. Si te desconectas, deja de enviarse.
+Mientras estás conectado, la aplicación usa tu ubicación para mostrarte solicitudes cercanas. Para eso tiene que estar abierta: si la minimizas, deja de enviarla. Durante un viaje la envía también con la aplicación minimizada, para mostrar tu posición al pasajero y registrar el recorrido, y Android muestra una notificación fija. Si te desconectas, deja de enviarse.
 
-Aceptas que el pasajero vea tu nombre y primer apellido, foto, calificación, vehículo y placa. Desde que acepta tu oferta hasta que termina el viaje, también ve tu celular y tu ubicación. Aceptas además que, por seguridad, pueda enviar por WhatsApp a quien elija tu nombre, los datos del vehículo y la ruta del viaje, y que una alerta SOS envíe esos datos al equipo de Woki Taxi. El pasajero nunca ve tu DNI, tu licencia ni tus demás documentos.
+Aceptas que el pasajero vea tu nombre y primer apellido, foto, calificación, vehículo y placa. Desde que acepta tu oferta hasta que termina el viaje, también ve tu celular y tu ubicación. Aceptas además que, por seguridad, pueda enviar por WhatsApp a quien elija tu nombre, la placa y la ruta del viaje, y que una alerta SOS envíe esos datos al equipo de Woki Taxi. El pasajero nunca ve tu documento de identidad, tu licencia ni tus demás documentos.
 
 Tú solo puedes usar los datos del pasajero para atender ese viaje.
 
@@ -183,11 +187,11 @@ Si evitaste la comisión, además debes pagar la que correspondía a esos viajes
 
 ### 12.2 Medidas
 
-Woki Taxi aplica la medida según la gravedad, los antecedentes y la evidencia. Una falta grave puede llevar directamente al cierre de la cuenta.
+Woki Taxi aplica la medida según la gravedad, los antecedentes y la evidencia. Una falta grave puede llevar directamente a la suspensión sin fecha de término.
 
 - **Advertencia:** un aviso que queda registrado.
 - **Suspensión temporal:** de 3 a 15 días sin recibir solicitudes.
-- **Cierre definitivo:** no podrás volver a registrarte con el mismo celular ni con el mismo DNI.
+- **Suspensión sin fecha de término:** no recibirás solicitudes hasta que Woki Taxi la levante. Mientras tu cuenta exista, no podrás crear otra con el mismo celular ni con el mismo documento de identidad.
 
 Ante un hecho grave, Woki Taxi puede suspenderte de forma preventiva mientras revisa el caso, en un máximo de 5 días hábiles. Estas medidas siempre las decide una persona y se te comunican con su motivo, salvo que la ley o la seguridad de alguien lo impidan.
 
@@ -203,15 +207,15 @@ Como intermediaria, y en la medida en que la ley lo permite, no responde por acc
 
 ## 14. Tu cuenta, mapas y licencia de uso
 
-Tu contraseña es personal. Si la olvidas o cambias de celular, escribe a soporte, que confirmará tu identidad. Puedes eliminar tu cuenta desde el menú de la aplicación o escribiendo a legal@woki.pe. Si debes un periodo, no te impide eliminarla, pero la deuda se mantiene y se conserva un registro mínimo de ella.
+Tu contraseña es personal. Si la olvidas o cambias de celular, escribe a soporte, que confirmará tu identidad. Puedes eliminar tu cuenta desde Mi perfil, en la aplicación, o escribiendo a legal@woki.pe. Si debes un periodo o tienes uno en curso, no te impide eliminarla, pero la deuda se mantiene, el periodo en curso cierra y se cobra igual, y se conserva un registro mínimo de ella. Si vuelves, o si recuperas tu cuenta escribiendo a soporte, tendrás que subir otra vez todos tus documentos y esperar su revisión.
 
 Woki Taxi te permite usar la aplicación de forma personal, limitada y revocable. Su software, diseño y contenidos pertenecen a su titular o a quienes le otorgaron licencia.
 
-La aplicación incluye funciones y contenido de Google Maps. Al usarlas, aceptas las versiones vigentes de los Términos Adicionales de Google Maps ([maps.google.com/help/terms_maps](https://maps.google.com/help/terms_maps)) y de la Política de Privacidad de Google ([policies.google.com/privacy](https://policies.google.com/privacy)). Si los incumples, Woki Taxi puede suspender tu acceso.
+La aplicación incluye funciones y contenido de Google Maps, también el cálculo de las rutas, las distancias y los tiempos. Al usarlas, aceptas las versiones vigentes de los Términos Adicionales de Google Maps ([maps.google.com/help/terms_maps](https://maps.google.com/help/terms_maps)) y de la Política de Privacidad de Google ([policies.google.com/privacy](https://policies.google.com/privacy)). Si los incumples, Woki Taxi puede suspender tu acceso.
 
-Con el botón «Navegar con Google Maps», el punto de recojo o el destino se abre en la aplicación de Google Maps de tu celular, que funciona según las condiciones de Google. Mientras la usas, Woki Taxi sigue recibiendo tu ubicación si estás conectado o en un viaje.
+Con los botones «Ir al recojo con Google Maps» e «Ir al destino con Google Maps», el punto de recojo o el destino se abre en la aplicación de Google Maps de tu celular, que funciona según las condiciones de Google. Mientras la usas, Woki Taxi sigue recibiendo tu ubicación si estás conectado o en un viaje.
 
-Woki Taxi calcula las rutas en su propio servidor. Rutas con datos de © colaboradores de OpenStreetMap, disponibles bajo la licencia ODbL ([openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)).
+Si Google no responde, la distancia y el tiempo se estiman en línea recta, y el precio sugerido puede variar un poco.
 
 Los mapas, las rutas, las distancias y los tiempos son referenciales. Al conducir, respeta siempre las señales, el sentido de las vías y las normas de tránsito, aunque la ruta indique otra cosa.
 

@@ -19,7 +19,7 @@ export const titular = {
   nombreComercial: 'Woki Taxi',
   correoSoporte: 'soporte@woki.pe',
   correoLegal: 'legal@woki.pe',
-  documentosActualizados: '22 de diciembre de 2026',
+  documentosActualizados: '24 de diciembre de 2026',
 };
 
 /** Plazo legal de respuesta del Libro de Reclamaciones, en días hábiles. */
